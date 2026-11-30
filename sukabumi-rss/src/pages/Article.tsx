@@ -10,23 +10,23 @@ export function Article() {
   const { items, loading, error } = useFeed();
 
   return (
-    <div className="container" style={{ paddingTop: '60px' }}>
-      <h1 style={{ fontSize: '3rem', marginBottom: '40px' }}>SEMUA BERITA</h1>
-      
+    <div className="container article-page">
+      <h1 className="article-heading">SEMUA BERITA</h1>
+
       {loading && <p>Memuat data...</p>}
       {error && <p style={{ color: 'red' }}>Error: {error.message}</p>}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '40px' }}>
+      <div className="article-grid">
         {items.map((item) => (
-          <Link to={`/articles/${item.slug}`} key={item.id} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            
+          <Link to={`/articles/${item.slug}`} key={item.id} className="article-card">
+
             <img
               src={imageFor(`90`+item.slug || item.id)}
               alt=""
               loading="lazy"
-              style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '16px' }}
+              className="article-thumb"
             />
-            
+
             <div>
               <div className="feed-category">{item.categories[0] || 'BERITA'}</div>
               <h2 style={{ fontSize: '1.25rem', textTransform: 'none', letterSpacing: 'normal', marginTop: '8px' }}>

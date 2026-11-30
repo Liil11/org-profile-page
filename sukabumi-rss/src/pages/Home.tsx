@@ -12,15 +12,15 @@ export function Home() {
   return (
     <div className="container">
       {/* HERO SECTION */}
-      <section style={{ textAlign: 'center', paddingTop: '40px' }}>
-        
+      <section className="home-hero">
+
         {/* Masked Text */}
         <h1 className="hero-mask">
           BKPSDM<br />KOTA<br />SUKABUMI
         </h1>
 
         {/* Action Buttons */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', marginTop: '24px' }}>
+        <div className="hero-actions">
           <Link to="/articles" className="btn btn-primary">
             Lihat Artikel
           </Link>
@@ -30,54 +30,30 @@ export function Home() {
         </div>
       </section>
 
-      {/* HORIZONTAL FEED SECTION */}
-      <section style={{ marginTop: '80px' }}>
-        <h2 style={{ fontSize: '2rem', marginBottom: '24px', textAlign: 'center' }}>
-          BERITA <span style={{ color: '#0044cc' }}>TERBARU</span>
+      {/* FEED SECTION */}
+      <section className="home-feed">
+        <h2 className="home-feed-title">
+          BERITA <span>TERBARU</span>
         </h2>
 
         {loading && <p style={{ textAlign: 'center' }}>Memuat berita...</p>}
         {error && <p style={{ color: 'red', textAlign: 'center' }}>Gagal memuat: {error.message}</p>}
-        
+
         {!loading && !error && (
-          <div style={{ 
-            display: 'grid', 
-            /* 2 columns on desktop, 1 on mobile */
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
-            gap: '24px',
-            marginTop: '32px'
-          }}>
+          <div className="home-feed-grid">
             {latest.map((item) => (
-              <Link 
-                to={`/articles/${item.slug}`} 
-                key={item.id} 
-                className="feed-card"
-                style={{
-                  /* Overriding horizontal-feed styles for the grid */
-                  minWidth: 'auto',
-                  maxWidth: 'none',
-                  padding: '16px',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: '16px',
-                  backgroundColor: '#fff',
-                  transition: 'transform 0.2s, boxShadow 0.2s',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-4px)';
-                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.05)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = 'none';
-                }}
+              <Link
+                to={`/articles/${item.slug}`}
+                key={item.id}
+                className="feed-card feed-card--grid"
               >
                 {/* Circular Image/Avatar */}
-                <img 
-                  src={fallbackImg} 
-                  alt="" 
-                  className="feed-avatar" 
+                <img
+                  src={fallbackImg}
+                  alt=""
+                  className="feed-avatar"
                 />
-                
+
                 <div className="feed-content">
                   {/* Category Text (uses blue gradient) */}
                   <div className="feed-category">
@@ -102,15 +78,11 @@ export function Home() {
       </section>
 
       {/* IMPACT / ABOUT SECTION */}
-      <section style={{ textAlign: 'center', marginTop: '100px', marginBottom: '60px' }}>
-        <h2 style={{ fontSize: '2.5rem', fontWeight: 900 }}>
-          VISI <span style={{ 
-            background: 'var(--blue-grad)', 
-            WebkitBackgroundClip: 'text', 
-            WebkitTextFillColor: 'transparent' 
-          }}>&</span> MISI
+      <section className="home-impact">
+        <h2 className="impact-title">
+          VISI <span className="impact-accent">&</span> MISI
         </h2>
-        <p style={{ maxWidth: '600px', margin: '20px auto', color: 'var(--text-muted)' }}>
+        <p className="impact-text">
           Mewujudkan Aparatur Sipil Negara bernilai dasar BerAKHLAK untuk mendukung terwujudnya Kota Sukabumi yang maju dan sejahtera.
         </p>
       </section>
