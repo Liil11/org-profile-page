@@ -2,9 +2,12 @@ import { Link } from 'react-router-dom';
 import { useFeed } from '../hooks/useFeed';
 import { formatDate } from '../lib/format';
 
+// Deterministic random image per article: same slug always gets same photo
+const imageFor = (seed: string) =>
+  `https://picsum.photos/seed/${encodeURIComponent(seed)}/600/400`;
+
 export function Article() {
   const { items, loading, error } = useFeed();
-  const fallbackImg = 'https://images.unsplash.com/photo-1541872703884-e8bca6a02e6b?auto=format&fit=crop&q=80&w=300';
 
   return (
     <div className="container" style={{ paddingTop: '60px' }}>
@@ -17,10 +20,11 @@ export function Article() {
         {items.map((item) => (
           <Link to={`/articles/${item.slug}`} key={item.id} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             
-            <img 
-              src={fallbackImg} 
-              alt="" 
-              style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '16px' }} 
+            <img
+              src={imageFor(`90`+item.slug || item.id)}
+              alt=""
+              loading="lazy"
+              style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '16px' }}
             />
             
             <div>

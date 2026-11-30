@@ -22,7 +22,7 @@ export function Home() {
         {/* Action Buttons */}
         <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', marginTop: '24px' }}>
           <Link to="/articles" className="btn btn-primary">
-            Lihat Berita
+            Lihat Artikel
           </Link>
           <Link to="/about" className="btn btn-outline">
             Profil Kami
@@ -32,13 +32,45 @@ export function Home() {
 
       {/* HORIZONTAL FEED SECTION */}
       <section style={{ marginTop: '80px' }}>
+        <h2 style={{ fontSize: '2rem', marginBottom: '24px', textAlign: 'center' }}>
+          BERITA <span style={{ color: '#0044cc' }}>TERBARU</span>
+        </h2>
+
         {loading && <p style={{ textAlign: 'center' }}>Memuat berita...</p>}
         {error && <p style={{ color: 'red', textAlign: 'center' }}>Gagal memuat: {error.message}</p>}
         
         {!loading && !error && (
-          <div className="horizontal-feed">
+          <div style={{ 
+            display: 'grid', 
+            /* 2 columns on desktop, 1 on mobile */
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
+            gap: '24px',
+            marginTop: '32px'
+          }}>
             {latest.map((item) => (
-              <Link to={`/articles/${item.slug}`} key={item.id} className="feed-card">
+              <Link 
+                to={`/articles/${item.slug}`} 
+                key={item.id} 
+                className="feed-card"
+                style={{
+                  /* Overriding horizontal-feed styles for the grid */
+                  minWidth: 'auto',
+                  maxWidth: 'none',
+                  padding: '16px',
+                  border: '1px solid var(--border-color)',
+                  borderRadius: '16px',
+                  backgroundColor: '#fff',
+                  transition: 'transform 0.2s, boxShadow 0.2s',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.05)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
+              >
                 {/* Circular Image/Avatar */}
                 <img 
                   src={fallbackImg} 
@@ -79,7 +111,7 @@ export function Home() {
           }}>&</span> MISI
         </h2>
         <p style={{ maxWidth: '600px', margin: '20px auto', color: 'var(--text-muted)' }}>
-          Mewujudkan Aparatur Sipil Negara yang profesional, berintegritas, dan berdaya saing untuk mendukung terwujudnya Kota Sukabumi yang maju dan sejahtera.
+          Mewujudkan Aparatur Sipil Negara bernilai dasar BerAKHLAK untuk mendukung terwujudnya Kota Sukabumi yang maju dan sejahtera.
         </p>
       </section>
     </div>

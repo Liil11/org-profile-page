@@ -24,11 +24,11 @@ export function ArticleDetail() {
   return (
     <div className="container" style={{ maxWidth: '800px', paddingTop: '60px' }}>
       <Link to="/articles" style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)' }}>
-        ← Kembali ke Berita
+        ← Kembali ke Artikel
       </Link>
       
       <div className="feed-category" style={{ marginTop: '32px' }}>
-        {article.categories[0] || 'BERITA'}
+        {article.categories[0] || 'ARTIKEL'}
       </div>
       
       <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', marginTop: '8px', marginBottom: '16px' }}>

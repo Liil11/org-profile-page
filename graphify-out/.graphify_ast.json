@@ -1,0 +1,3465 @@
+{
+  "nodes": [
+    {
+      "id": "sukabumi_rss_api_feed",
+      "label": "feed.ts",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/api/feed.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_api_feed_handler",
+      "label": "handler()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/api/feed.ts",
+      "source_location": "L4",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "setHeader",
+            "receiver_type": "ServerResponse",
+            "lang": "typescript",
+            "line": "L14",
+            "file": "sukabumi-rss/api/feed.ts"
+          },
+          {
+            "callee": "end",
+            "receiver_type": "ServerResponse",
+            "lang": "typescript",
+            "line": "L17",
+            "file": "sukabumi-rss/api/feed.ts"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_eslint_config",
+      "label": "eslint.config.js",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/eslint.config.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package",
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_private",
+      "label": "private",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_type",
+      "label": "type",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_scripts",
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_scripts_dev",
+      "label": "dev",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_scripts_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_scripts_lint",
+      "label": "lint",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_scripts_preview",
+      "label": "preview",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_dependencies",
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_dependencies_dompurify",
+      "label": "dompurify@^3.5.0",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_dompurify",
+      "label": "dompurify",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_dependencies_react",
+      "label": "react@^19.3.1",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_react",
+      "label": "react",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_dependencies_react_dom",
+      "label": "react-dom@^19.3.1",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_react_dom",
+      "label": "react-dom",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_dependencies_react_router_dom",
+      "label": "react-router-dom@^7.18.7",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_react_router_dom",
+      "label": "react-router-dom",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_dependencies_typescript",
+      "label": "typescript@^7.0.2",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_typescript",
+      "label": "typescript",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies",
+      "label": "devDependencies",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_eslint_js",
+      "label": "@eslint/js@^10.0.1",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_eslint_js",
+      "label": "@eslint/js",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_types_node",
+      "label": "@types/node@^26.6.11",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_types_node",
+      "label": "@types/node",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_types_react",
+      "label": "@types/react@^19.3.3",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_types_react",
+      "label": "@types/react",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_types_react_dom",
+      "label": "@types/react-dom@^19.3.0",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_types_react_dom",
+      "label": "@types/react-dom",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_vitejs_devtools",
+      "label": "@vitejs/devtools@^0.8.3",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_vitejs_devtools",
+      "label": "@vitejs/devtools",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_vitejs_devtools_rolldown",
+      "label": "@vitejs/devtools-rolldown@^0.8.3",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_vitejs_devtools_rolldown",
+      "label": "@vitejs/devtools-rolldown",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_vitejs_devtools_vite",
+      "label": "@vitejs/devtools-vite@^0.8.3",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_vitejs_devtools_vite",
+      "label": "@vitejs/devtools-vite",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_vitejs_plugin_react",
+      "label": "@vitejs/plugin-react@^6.3.0",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_vitejs_plugin_react",
+      "label": "@vitejs/plugin-react",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_eslint",
+      "label": "eslint@^10.15.0",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_eslint",
+      "label": "eslint",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_eslint_plugin_react_hooks",
+      "label": "eslint-plugin-react-hooks@^7.1.1",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_eslint_plugin_react_hooks",
+      "label": "eslint-plugin-react-hooks",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_eslint_plugin_react_refresh",
+      "label": "eslint-plugin-react-refresh@^0.5.8",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_eslint_plugin_react_refresh",
+      "label": "eslint-plugin-react-refresh",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_globals",
+      "label": "globals@^17.14.0",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L31",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_globals",
+      "label": "globals",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L31",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_package_devdependencies_vite",
+      "label": "vite@^8.4.0",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_vite",
+      "label": "vite",
+      "file_type": "concept",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_app",
+      "label": "App.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_app_app",
+      "label": "App()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L8",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_errormessage",
+      "label": "errorMessage.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/errorMessage.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_errormessage_errormessageprops",
+      "label": "ErrorMessageProps",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/errorMessage.tsx",
+      "source_location": "L1",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_errormessage_errormessage",
+      "label": "ErrorMessage()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/errorMessage.tsx",
+      "source_location": "L5",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_feeditem",
+      "label": "feedItem.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/feedItem.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_feeditem_feeditemprops",
+      "label": "FeedItemProps",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/feedItem.tsx",
+      "source_location": "L3",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_feeditem_feeditem",
+      "label": "FeedItem()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/feedItem.tsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_feedlist",
+      "label": "feedList.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/feedList.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_feedlist_feedlistprops",
+      "label": "FeedListProps",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/feedList.tsx",
+      "source_location": "L4",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_feedlist_feedlist",
+      "label": "FeedList()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/feedList.tsx",
+      "source_location": "L8",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_layout",
+      "label": "layout.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/layout.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_layout_navstyle",
+      "label": "navStyle()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/layout.tsx",
+      "source_location": "L4",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_layout_layout",
+      "label": "Layout()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/layout.tsx",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_loading",
+      "label": "loading.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/loading.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_components_loading_loading",
+      "label": "Loading()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/components/loading.tsx",
+      "source_location": "L1",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_data_profile",
+      "label": "profile.ts",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/data/profile.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_data_profile_profile",
+      "label": "profile",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/data/profile.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_data_profile_profile_ff4fc0276e96",
+      "label": "Profile",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/data/profile.ts",
+      "source_location": "L28",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_global_d",
+      "label": "global.d.ts",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/global.d.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_global_d_css",
+      "label": "*.css",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/global.d.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_global_d_scss",
+      "label": "*.scss",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/global.d.ts",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_global_d_svg",
+      "label": "*.svg",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/global.d.ts",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_global_d_png",
+      "label": "*.png",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/global.d.ts",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_hooks_usearticle",
+      "label": "useArticle.ts",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/hooks/useArticle.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_hooks_usearticle_usearticle",
+      "label": "useArticle()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/hooks/useArticle.ts",
+      "source_location": "L4",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_hooks_usefeed",
+      "label": "useFeed.ts",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/hooks/useFeed.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_hooks_usefeed_usefeed",
+      "label": "useFeed()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/hooks/useFeed.ts",
+      "source_location": "L5",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_lib_format",
+      "label": "format.ts",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/lib/format.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_lib_format_formatdate",
+      "label": "formatDate()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/lib/format.ts",
+      "source_location": "L1",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_lib_parserss",
+      "label": "parseRss.ts",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_lib_parserss_textof",
+      "label": "textOf()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L6",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getElementsByTagNameNS",
+            "receiver_type": "Element",
+            "lang": "typescript",
+            "line": "L12",
+            "file": "sukabumi-rss/src/lib/parseRss.ts"
+          },
+          {
+            "callee": "getElementsByTagName",
+            "receiver_type": "Element",
+            "lang": "typescript",
+            "line": "L15",
+            "file": "sukabumi-rss/src/lib/parseRss.ts"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_lib_parserss_slugfromlink",
+      "label": "slugFromLink()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_lib_parserss_parserss",
+      "label": "parseRss()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L29",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "querySelectorAll",
+            "receiver_type": "Element",
+            "lang": "typescript",
+            "line": "L52",
+            "file": "sukabumi-rss/src/lib/parseRss.ts"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_main",
+      "label": "main.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/main.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_pages_about",
+      "label": "About.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/pages/About.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_pages_about_about",
+      "label": "About()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/pages/About.tsx",
+      "source_location": "L3",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_pages_article",
+      "label": "Article.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/pages/Article.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_pages_article_article",
+      "label": "Article()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/pages/Article.tsx",
+      "source_location": "L5",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_pages_articledetail",
+      "label": "ArticleDetail.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_pages_articledetail_articledetail",
+      "label": "ArticleDetail()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L6",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_pages_home",
+      "label": "Home.tsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/pages/Home.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_pages_home_home",
+      "label": "Home()",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/pages/Home.tsx",
+      "source_location": "L4",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_types_feed",
+      "label": "feed.ts",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/types/feed.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_types_feed_feeditem",
+      "label": "FeedItem",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/types/feed.ts",
+      "source_location": "L1",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_src_types_feed_usefeedresult",
+      "label": "UseFeedResult",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/src/types/feed.ts",
+      "source_location": "L13",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app",
+      "label": "tsconfig.app.json",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions",
+      "label": "compilerOptions",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_tsbuildinfofile",
+      "label": "tsBuildInfoFile",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_target",
+      "label": "target",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_usedefineforclassfields",
+      "label": "useDefineForClassFields",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_lib",
+      "label": "lib",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_module",
+      "label": "module",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_skiplibcheck",
+      "label": "skipLibCheck",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_moduleresolution",
+      "label": "moduleResolution",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_allowimportingtsextensions",
+      "label": "allowImportingTsExtensions",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_verbatimmodulesyntax",
+      "label": "verbatimModuleSyntax",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_moduledetection",
+      "label": "moduleDetection",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_noemit",
+      "label": "noEmit",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_jsx",
+      "label": "jsx",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_strict",
+      "label": "strict",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_nounusedlocals",
+      "label": "noUnusedLocals",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_nounusedparameters",
+      "label": "noUnusedParameters",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_erasablesyntaxonly",
+      "label": "erasableSyntaxOnly",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_nofallthroughcasesinswitch",
+      "label": "noFallthroughCasesInSwitch",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_compileroptions_nouncheckedsideeffectimports",
+      "label": "noUncheckedSideEffectImports",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_app_include",
+      "label": "include",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig",
+      "label": "tsconfig.json",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_files",
+      "label": "files",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_references",
+      "label": "references",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node",
+      "label": "tsconfig.node.json",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions",
+      "label": "compilerOptions",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_tsbuildinfofile",
+      "label": "tsBuildInfoFile",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_target",
+      "label": "target",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_lib",
+      "label": "lib",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_module",
+      "label": "module",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_skiplibcheck",
+      "label": "skipLibCheck",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_moduleresolution",
+      "label": "moduleResolution",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_allowimportingtsextensions",
+      "label": "allowImportingTsExtensions",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_verbatimmodulesyntax",
+      "label": "verbatimModuleSyntax",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_moduledetection",
+      "label": "moduleDetection",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_noemit",
+      "label": "noEmit",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_types",
+      "label": "types",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_strict",
+      "label": "strict",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_nounusedlocals",
+      "label": "noUnusedLocals",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_nounusedparameters",
+      "label": "noUnusedParameters",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_erasablesyntaxonly",
+      "label": "erasableSyntaxOnly",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_nofallthroughcasesinswitch",
+      "label": "noFallthroughCasesInSwitch",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_compileroptions_nouncheckedsideeffectimports",
+      "label": "noUncheckedSideEffectImports",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_tsconfig_node_include",
+      "label": "include",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "sukabumi_rss_vite_config",
+      "label": "vite.config.ts",
+      "file_type": "code",
+      "source_file": "sukabumi-rss/vite.config.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "sukabumi_rss_api_feed",
+      "target": "ref_node_http",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/api/feed.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_api_feed",
+      "target": "sukabumi_rss_api_feed_handler",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/api/feed.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_eslint_config",
+      "target": "ref_eslint_js",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/eslint.config.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_eslint_config",
+      "target": "ref_globals",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/eslint.config.js",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_eslint_config",
+      "target": "ref_eslint_plugin_react_hooks",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/eslint.config.js",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_eslint_config",
+      "target": "ref_eslint_plugin_react_refresh",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/eslint.config.js",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_eslint_config",
+      "target": "ref_eslint",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/eslint.config.js",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "sukabumi_rss_package_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "sukabumi_rss_package_private",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "sukabumi_rss_package_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "sukabumi_rss_package_type",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "sukabumi_rss_package_scripts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_scripts",
+      "target": "sukabumi_rss_package_scripts_dev",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_scripts",
+      "target": "sukabumi_rss_package_scripts_build",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_scripts",
+      "target": "sukabumi_rss_package_scripts_lint",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_scripts",
+      "target": "sukabumi_rss_package_scripts_preview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "sukabumi_rss_package_dependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_dependencies",
+      "target": "sukabumi_rss_package_dependencies_dompurify",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_dompurify",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_dependencies_dompurify",
+      "target": "ref_dompurify",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_dependencies",
+      "target": "sukabumi_rss_package_dependencies_react",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_react",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_dependencies_react",
+      "target": "ref_react",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_dependencies",
+      "target": "sukabumi_rss_package_dependencies_react_dom",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_react_dom",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_dependencies_react_dom",
+      "target": "ref_react_dom",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_dependencies",
+      "target": "sukabumi_rss_package_dependencies_react_router_dom",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_react_router_dom",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_dependencies_react_router_dom",
+      "target": "ref_react_router_dom",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_dependencies",
+      "target": "sukabumi_rss_package_dependencies_typescript",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_typescript",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_dependencies_typescript",
+      "target": "ref_typescript",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "sukabumi_rss_package_devdependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_eslint_js",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_eslint_js",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_eslint_js",
+      "target": "ref_eslint_js",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_types_node",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_types_node",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_types_node",
+      "target": "ref_types_node",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_types_react",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_types_react",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_types_react",
+      "target": "ref_types_react",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_types_react_dom",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_types_react_dom",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_types_react_dom",
+      "target": "ref_types_react_dom",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_vitejs_devtools",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_vitejs_devtools",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_vitejs_devtools",
+      "target": "ref_vitejs_devtools",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_vitejs_devtools_rolldown",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_vitejs_devtools_rolldown",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_vitejs_devtools_rolldown",
+      "target": "ref_vitejs_devtools_rolldown",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_vitejs_devtools_vite",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_vitejs_devtools_vite",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_vitejs_devtools_vite",
+      "target": "ref_vitejs_devtools_vite",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_vitejs_plugin_react",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_vitejs_plugin_react",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_vitejs_plugin_react",
+      "target": "ref_vitejs_plugin_react",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_eslint",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_eslint",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_eslint",
+      "target": "ref_eslint",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_eslint_plugin_react_hooks",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_eslint_plugin_react_hooks",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_eslint_plugin_react_hooks",
+      "target": "ref_eslint_plugin_react_hooks",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_eslint_plugin_react_refresh",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_eslint_plugin_react_refresh",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_eslint_plugin_react_refresh",
+      "target": "ref_eslint_plugin_react_refresh",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_globals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_globals",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_globals",
+      "target": "ref_globals",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies",
+      "target": "sukabumi_rss_package_devdependencies_vite",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package",
+      "target": "ref_vite",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_package_devdependencies_vite",
+      "target": "ref_vite",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/package.json",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_components_layout",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_components_layout_layout",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_pages_home",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_pages_home_home",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_pages_about",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_pages_about_about",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_pages_article",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_pages_article_article",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_pages_articledetail",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_pages_articledetail_articledetail",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app",
+      "target": "sukabumi_rss_src_app_app",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_errormessage",
+      "target": "sukabumi_rss_src_components_errormessage_errormessageprops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/errorMessage.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_errormessage",
+      "target": "sukabumi_rss_src_components_errormessage_errormessage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/errorMessage.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feeditem",
+      "target": "sukabumi_rss_src_types_feed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedItem.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feeditem",
+      "target": "sukabumi_rss_src_types_feed_feeditem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedItem.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feeditem",
+      "target": "sukabumi_rss_src_components_feeditem_feeditemprops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedItem.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feeditem",
+      "target": "sukabumi_rss_src_components_feeditem_feeditem",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedItem.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feedlist",
+      "target": "sukabumi_rss_src_types_feed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedList.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feedlist",
+      "target": "sukabumi_rss_src_types_feed_feeditem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedList.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feedlist",
+      "target": "sukabumi_rss_src_components_feeditem",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedList.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feedlist",
+      "target": "sukabumi_rss_src_components_feeditem_feeditem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedList.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feedlist",
+      "target": "sukabumi_rss_src_components_feedlist_feedlistprops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedList.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feedlist",
+      "target": "sukabumi_rss_src_components_feedlist_feedlist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedList.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_layout",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/layout.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_layout",
+      "target": "sukabumi_rss_src_components_layout_navstyle",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/layout.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_layout",
+      "target": "sukabumi_rss_src_components_layout_layout",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/layout.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_loading",
+      "target": "sukabumi_rss_src_components_loading_loading",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/loading.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_data_profile",
+      "target": "sukabumi_rss_src_data_profile_profile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/data/profile.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_data_profile",
+      "target": "sukabumi_rss_src_data_profile_profile_ff4fc0276e96",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/data/profile.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_global_d",
+      "target": "sukabumi_rss_src_global_d_css",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/global.d.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_global_d",
+      "target": "sukabumi_rss_src_global_d_scss",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/global.d.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_global_d",
+      "target": "sukabumi_rss_src_global_d_svg",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/global.d.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_global_d",
+      "target": "sukabumi_rss_src_global_d_png",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/global.d.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usearticle",
+      "target": "sukabumi_rss_src_hooks_usefeed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useArticle.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usearticle",
+      "target": "sukabumi_rss_src_hooks_usefeed_usefeed",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useArticle.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usearticle",
+      "target": "sukabumi_rss_src_types_feed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useArticle.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usearticle",
+      "target": "sukabumi_rss_src_types_feed_feeditem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useArticle.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usearticle",
+      "target": "sukabumi_rss_src_hooks_usearticle_usearticle",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useArticle.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usefeed",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useFeed.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usefeed",
+      "target": "sukabumi_rss_src_types_feed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useFeed.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usefeed",
+      "target": "sukabumi_rss_src_types_feed_feeditem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useFeed.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usefeed",
+      "target": "sukabumi_rss_src_types_feed_usefeedresult",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useFeed.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usefeed",
+      "target": "sukabumi_rss_src_lib_parserss",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useFeed.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usefeed",
+      "target": "sukabumi_rss_src_lib_parserss_parserss",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useFeed.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usefeed",
+      "target": "sukabumi_rss_src_hooks_usefeed_usefeed",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useFeed.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_lib_format",
+      "target": "sukabumi_rss_src_lib_format_formatdate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/lib/format.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_lib_parserss",
+      "target": "sukabumi_rss_src_types_feed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_lib_parserss",
+      "target": "sukabumi_rss_src_types_feed_feeditem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_lib_parserss",
+      "target": "sukabumi_rss_src_lib_parserss_textof",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_lib_parserss",
+      "target": "sukabumi_rss_src_lib_parserss_slugfromlink",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_lib_parserss",
+      "target": "sukabumi_rss_src_lib_parserss_parserss",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_lib_parserss_parserss",
+      "target": "sukabumi_rss_src_lib_parserss_textof",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_lib_parserss_parserss",
+      "target": "sukabumi_rss_src_lib_parserss_slugfromlink",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/lib/parseRss.ts",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_main",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/main.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_main",
+      "target": "ref_react_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/main.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_main",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/main.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_main",
+      "target": "sukabumi_rss_src_app",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/main.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_main",
+      "target": "sukabumi_rss_src_index",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/main.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_about",
+      "target": "sukabumi_rss_src_data_profile",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/About.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_about",
+      "target": "sukabumi_rss_src_data_profile_profile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/About.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_about",
+      "target": "sukabumi_rss_src_pages_about_about",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/About.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_article",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Article.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_article",
+      "target": "sukabumi_rss_src_hooks_usefeed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Article.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_article",
+      "target": "sukabumi_rss_src_hooks_usefeed_usefeed",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Article.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_article",
+      "target": "sukabumi_rss_src_lib_format",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Article.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_article",
+      "target": "sukabumi_rss_src_lib_format_formatdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Article.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_article",
+      "target": "sukabumi_rss_src_pages_article_article",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Article.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_articledetail",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_articledetail",
+      "target": "ref_dompurify",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_articledetail",
+      "target": "sukabumi_rss_src_hooks_usearticle",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_articledetail",
+      "target": "sukabumi_rss_src_hooks_usearticle_usearticle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_articledetail",
+      "target": "sukabumi_rss_src_lib_format",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_articledetail",
+      "target": "sukabumi_rss_src_lib_format_formatdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_articledetail",
+      "target": "sukabumi_rss_src_pages_articledetail_articledetail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_home",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Home.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_home",
+      "target": "sukabumi_rss_src_hooks_usefeed",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Home.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_home",
+      "target": "sukabumi_rss_src_hooks_usefeed_usefeed",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Home.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_home",
+      "target": "sukabumi_rss_src_pages_home_home",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Home.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_types_feed",
+      "target": "sukabumi_rss_src_types_feed_feeditem",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/types/feed.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_types_feed",
+      "target": "sukabumi_rss_src_types_feed_usefeedresult",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/types/feed.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_tsbuildinfofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_target",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_usedefineforclassfields",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_lib",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_module",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_skiplibcheck",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_moduleresolution",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_allowimportingtsextensions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_verbatimmodulesyntax",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_moduledetection",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_noemit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_jsx",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_strict",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_nounusedlocals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_nounusedparameters",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_erasablesyntaxonly",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_nofallthroughcasesinswitch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app_compileroptions",
+      "target": "sukabumi_rss_tsconfig_app_compileroptions_nouncheckedsideeffectimports",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_app",
+      "target": "sukabumi_rss_tsconfig_app_include",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.app.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig",
+      "target": "sukabumi_rss_tsconfig_files",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig",
+      "target": "sukabumi_rss_tsconfig_references",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_tsbuildinfofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_target",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_lib",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_module",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_skiplibcheck",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_moduleresolution",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_allowimportingtsextensions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_verbatimmodulesyntax",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_moduledetection",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_noemit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_types",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_strict",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_nounusedlocals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_nounusedparameters",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_erasablesyntaxonly",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_nofallthroughcasesinswitch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node_compileroptions",
+      "target": "sukabumi_rss_tsconfig_node_compileroptions_nouncheckedsideeffectimports",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_tsconfig_node",
+      "target": "sukabumi_rss_tsconfig_node_include",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/tsconfig.node.json",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_vite_config",
+      "target": "ref_vite",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/vite.config.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_vite_config",
+      "target": "ref_vitejs_plugin_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/vite.config.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_main",
+      "target": "sukabumi_rss_src_app_app",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/main.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usearticle_usearticle",
+      "target": "sukabumi_rss_src_hooks_usefeed_usefeed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useArticle.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_hooks_usefeed_usefeed",
+      "target": "sukabumi_rss_src_lib_parserss_parserss",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/hooks/useFeed.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_article_article",
+      "target": "sukabumi_rss_src_hooks_usefeed_usefeed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Article.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_article_article",
+      "target": "sukabumi_rss_src_lib_format_formatdate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Article.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_articledetail_articledetail",
+      "target": "sukabumi_rss_src_hooks_usearticle_usearticle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_articledetail_articledetail",
+      "target": "sukabumi_rss_src_lib_format_formatdate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/ArticleDetail.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_pages_home_home",
+      "target": "sukabumi_rss_src_hooks_usefeed_usefeed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/pages/Home.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feeditem_feeditemprops",
+      "target": "sukabumi_rss_src_types_feed_feeditem",
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedItem.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_components_feedlist_feedlistprops",
+      "target": "sukabumi_rss_src_types_feed_feeditem",
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "sukabumi-rss/src/components/feedList.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app_app",
+      "target": "sukabumi_rss_src_components_layout_layout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app_app",
+      "target": "sukabumi_rss_src_pages_home_home",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app_app",
+      "target": "sukabumi_rss_src_pages_article_article",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app_app",
+      "target": "sukabumi_rss_src_pages_articledetail_articledetail",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "sukabumi_rss_src_app_app",
+      "target": "sukabumi_rss_src_pages_about_about",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "sukabumi-rss/src/App.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [],
+  "skipped_sources": [],
+  "extracted_sources": [
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/api/feed.ts",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/eslint.config.js",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/package.json",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/App.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/components/errorMessage.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/components/feedItem.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/components/feedList.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/components/layout.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/components/loading.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/data/profile.ts",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/global.d.ts",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/hooks/useArticle.ts",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/hooks/useFeed.ts",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/lib/format.ts",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/lib/parseRss.ts",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/main.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/pages/About.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/pages/Article.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/pages/ArticleDetail.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/pages/Home.tsx",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/src/types/feed.ts",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/tsconfig.app.json",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/tsconfig.json",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/tsconfig.node.json",
+    "/home/ilham/projects/org-profile-page/sukabumi-rss/vite.config.ts"
+  ]
+}

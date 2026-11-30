@@ -2,16 +2,17 @@ export const profile = {
   name: 'BKPSDM Kota Sukabumi',
   fullName:
     'Badan Kepegawaian dan Pengembangan Sumber Daya Manusia Kota Sukabumi',
-  tagline: 'Mewujudkan ASN yang Kompeten, Profesional, dan Berintegritas',
+  tagline: 'Mewujudkan ASN yang BerAKHLAK',
   address: 'Jl. R. Syamsudin, S.H. No. 15, Kota Sukabumi, Jawa Barat 43113',
-  phone: '(0266) 123456',
-  email: 'bkpsdm@sukabumikota.go.id',
+  phone: '(+62) 214456',
+  email: 'bkpsdmsukabumikota@gmail.com',
   website: 'https://bkpsdm.sukabumikota.go.id',
   hours: 'Senin – Jumat, 08.00 – 16.00 WIB',
+  dataset: `https://opendata.sukabumikota.go.id/organisasi/badan_kepegawaian_dan_pengembangan_sumber_daya_manusia_kota_s`,
   description:
     'BKPSDM Kota Sukabumi merupakan perangkat daerah yang bertugas membantu Wali Kota dalam melaksanakan fungsi penunjang urusan pemerintahan di bidang kepegawaian serta pengembangan sumber daya manusia aparatur.',
   vision:
-    'Terwujudnya Aparatur Sipil Negara yang profesional, berintegritas, dan berdaya saing untuk mendukung terwujudnya Kota Sukabumi yang maju dan sejahtera.',
+    'Terwujudnya Aparatur Sipil Negara yang meiliki nilai dasar BerAKHLAK untuk mendukung terwujudnya Kota Sukabumi yang maju dan sejahtera.',
   missions: [
     'Meningkatkan kualitas manajemen kepegawaian yang transparan dan akuntabel.',
     'Mengembangkan kompetensi ASN melalui pendidikan, pelatihan, dan pengembangan karier.',
@@ -19,12 +20,8 @@ export const profile = {
     'Meningkatkan pelayanan publik yang prima kepada seluruh ASN dan masyarakat.',
   ],
   structure: [
-    { role: 'Kepala Badan', name: 'Drs. H. Ahmad Fauzi, M.Si.' },
-    { role: 'Sekretaris', name: 'Dra. Sri Wahyuni, M.M.' },
-    { role: 'Kabid Pengadaan, Pemberhentian, dan Informasi', name: 'Ir. Budi Santoso, M.T.' },
-    { role: 'Kabid Mutasi dan Promosi', name: 'Hj. Rina Marlina, S.Sos., M.Si.' },
-    { role: 'Kabid Pengembangan Kompetensi Aparatur', name: 'Dedi Kurniawan, S.Kom., M.M.' },
-    { role: 'Kabid Penilaian Kinerja Aparatur dan Penghargaan', name: 'Dewi Lestari, S.E., M.Ak.' },
+    { role: 'Kepala Badan', name: 'Taufik Hidayah, S.T., M.Tr.A.P.' },
+    { role: 'Sekretaris', name: 'Anton Lugiawan, S.STP.' },
   ],
 } as const;
 
