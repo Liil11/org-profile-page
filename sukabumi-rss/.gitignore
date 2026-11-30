@@ -23,4 +23,4 @@ graphify-out
 *.njsproj
 *.sln
 *.sw?
-.toml
+*.toml
