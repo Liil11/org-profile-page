@@ -22,7 +22,7 @@ export function ArticleDetail() {
   const clean = DOMPurify.sanitize(article.content);
 
   return (
-    <div className="container" style={{ maxWidth: '800px', paddingTop: '60px' }}>
+    <div className="container article-detail">
       <Link to="/articles" style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)' }}>
         ← Kembali ke Artikel
       </Link>
@@ -39,12 +39,12 @@ export function ArticleDetail() {
         Dipublikasikan pada {formatDate(article.pubDate)} · Oleh {article.author}
       </p>
 
-      <div 
-        dangerouslySetInnerHTML={{ __html: clean }} 
-        style={{ fontSize: '1.1rem', lineHeight: 1.8, color: '#333' }} 
+      <div
+        className="article-body"
+        dangerouslySetInnerHTML={{ __html: clean }}
       />
 
-      <div style={{ marginTop: '60px', padding: '24px', background: '#fff', borderRadius: '16px', textAlign: 'center' }}>
+      <div className="article-source">
         <p style={{ marginBottom: '16px', fontWeight: 600 }}>Baca artikel asli di Sukabumi Times?</p>
         <a href={article.link} target="_blank" rel="noreferrer" className="btn btn-primary">
           Kunjungi Sumber
