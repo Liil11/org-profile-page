@@ -12,6 +12,8 @@ dist
 dist-ssr
 *.local
 graphify-out
+Dockerfile
+.dockerignore
 
 # Editor directories and files
 .vscode/*
