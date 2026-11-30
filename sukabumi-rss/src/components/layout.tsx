@@ -19,7 +19,6 @@ export function Layout() {
         borderBottom: '1px solid var(--border-color)',
         backgroundColor: 'var(--bg-color)'
       }}>
-        <link rel="icon" href="../../public/favicon.svg"></link>
         <div className="container" style={{ 
           display: 'flex', 
           alignItems: 'center', 

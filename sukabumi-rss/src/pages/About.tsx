@@ -112,10 +112,18 @@ export function About() {
             </p>
           </div>
           <div className="contact-card">
-            <span className="contact-label">Website</span>
+            <span className="contact-label">SUKASAI KEPEGAWAIAN</span>
             <p className="contact-value">
               <a href={profile.website} target="_blank" rel="noopener noreferrer">
                 {profile.website.replace(/^https?:\/\//, '')}
+              </a>
+            </p>
+          </div>
+          <div className="contact-card">
+            <span className="contact-label">SUKASAI AI</span>
+            <p className="contact-value">
+              <a href={profile.AI} target="_blank" rel="noopener noreferrer">
+                {profile.AI.replace(/^https?:\/\//, '')}
               </a>
             </p>
           </div>

@@ -7,6 +7,7 @@ export const profile = {
   phone: '(+62) 214456',
   email: 'bkpsdmsukabumikota@gmail.com',
   website: 'https://bkpsdm.sukabumikota.go.id',
+  AI: 'https://sukasai.sukabumikota.go.id',
   hours: 'Senin – Jumat, 08.00 – 16.00 WIB',
   dataset: `https://opendata.sukabumikota.go.id/organisasi/badan_kepegawaian_dan_pengembangan_sumber_daya_manusia_kota_s`,
   description:

@@ -1,3 +1,4 @@
+'use client';
 import { useEffect, useState } from 'react';
 import type { FeedItem, UseFeedResult } from '../types/feed';
 import { parseRss } from '../lib/parseRss';
