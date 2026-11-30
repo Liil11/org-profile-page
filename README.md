@@ -1,8 +1,9 @@
-Here is a comprehensive, production-ready `README.md` tailored to your project. It includes the architecture, local setup, security notes, and deployment guides for all three platforms we discussed (Vercel, Fly.io, and a standard VPS).
+# opensource (well ai-gen something is definitely opensource)
+change folder identity when you want to clone or prompt your ai agent to do so
 
-You can copy and paste this directly into your `README.md` file at the root of your project.
+definitely opensource but i'm careless in somepart so mostly you have to edit the feeds address and website identity that most definitely is hardcoded, maybe someday i'll release the most unopionated template, just bear with me for now
 
-***
+heh.. not like anyone will use it anyway
 
 # BKPSDM Kota Sukabumi - Organization Profile
 
