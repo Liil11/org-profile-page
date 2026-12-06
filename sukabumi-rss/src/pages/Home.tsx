@@ -1,91 +1,343 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useFeed } from '../hooks/useFeed';
+import { formatDate, stripHtml } from '../lib/format';
+import { profile } from '../data/profile';
+import {
+  agendaItems,
+  asnStats,
+  heroBanners,
+  heroEvents,
+  quickLinks,
+  relatedLinks,
+  type AsnStat,
+  type QuickLinkItem,
+} from '../data/landing';
+
+function QuickLinkIcon({ kind }: { kind: QuickLinkItem['icon'] }) {
+  switch (kind) {
+    case 'promotion':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M3 17l6-6 4 4 8-8" />
+          <path d="M17 7h4v4" />
+        </svg>
+      );
+    case 'training':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+        </svg>
+      );
+    case 'pension':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 3" />
+        </svg>
+      );
+    case 'simpeg':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8M12 17v4" />
+        </svg>
+      );
+    case 'document':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6M8 13h8M8 17h5" />
+        </svg>
+      );
+    case 'complaint':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+      );
+  }
+}
+
+function StatIcon({ kind }: { kind: AsnStat['icon'] }) {
+  switch (kind) {
+    case 'total':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      );
+    case 'pns':
+    case 'pppk':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      );
+    case 'index':
+      return (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+        </svg>
+      );
+  }
+}
+
+function CalendarSvg() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </svg>
+  );
+}
+
+const fallbackThumb = (seed: string) =>
+  `https://picsum.photos/seed/${encodeURIComponent(seed)}/600/380`;
 
 export function Home() {
   const { items, loading, error } = useFeed();
-  // Grab the first 3-4 items for the horizontal list
-  const latest = items.slice(0, 4);
+  const [activeSlide, setActiveSlide] = useState(0);
 
-  // Placeholder image for feed avatars since XML doesn't guarantee one
-  const fallbackImg = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0VW36imPBYxG_Lh5Yi9IQJo1UAKpw-TH7vLyK_F4INQ&s=10';
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroBanners.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentBanner = heroBanners[activeSlide];
+  const latestNews = items.slice(0, 3);
+  const headOfAgency = profile.structure[0];
 
   return (
-    <div className="container">
-      {/* HERO SECTION */}
-      <section className="home-hero">
-
-        {/* Masked Text */}
-        <h1 className="hero-mask">
-          BKPSDM<br />KOTA<br />SUKABUMI
-        </h1>
-
-        {/* Action Buttons */}
-        <div className="hero-actions">
-          <Link to="/articles" className="btn btn-primary">
-            Lihat Artikel
-          </Link>
-          <Link to="/about" className="btn btn-outline">
-            Profil Kami
-          </Link>
-        </div>
-      </section>
-
-      {/* FEED SECTION */}
-      <section className="home-feed">
-        <h2 className="home-feed-title">
-          BERITA <span>TERBARU</span>
-        </h2>
-
-        {loading && <p style={{ textAlign: 'center' }}>Memuat berita...</p>}
-        {error && <p style={{ color: 'red', textAlign: 'center' }}>Gagal memuat: {error.message}</p>}
-
-        {!loading && !error && (
-          <div className="home-feed-grid">
-            {latest.map((item) => (
-              <Link
-                to={`/articles/${item.slug}`}
-                key={item.id}
-                className="feed-card feed-card--grid"
-              >
-                {/* Circular Image/Avatar */}
-                <img
-                  src={fallbackImg}
-                  alt=""
-                  className="feed-avatar"
-                />
-
-                <div className="feed-content">
-                  {/* Category Text (uses blue gradient) */}
-                  <div className="feed-category">
-                    {item.categories[0] || 'BERITA TERBARU'}
-                  </div>
-                  {/* Title */}
-                  <h3 className="feed-title" style={{ textTransform: 'none', letterSpacing: 'normal' }}>
-                    {item.title}
-                  </h3>
-                </div>
-
-                {/* Arrow Button */}
-                <div className="feed-arrow">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                  </svg>
-                </div>
+    <div className="landing-page">
+      <div className="container">
+        {/* HERO SPLIT: Banner Carousel + Scrollable Calendar Highlights */}
+        <section className="hero-split" aria-label="Sorotan Utama">
+          <div className="hero-banner">
+            <div className="hero-banner-content">
+              <span className="hero-banner-badge">{currentBanner.badge}</span>
+              <h1 className="hero-banner-title">{currentBanner.title}</h1>
+              <p className="hero-banner-subtitle">{currentBanner.subtitle}</p>
+              <Link to={currentBanner.ctaTo} className="hero-banner-cta">
+                {currentBanner.ctaLabel} →
               </Link>
+            </div>
+
+            <div className="hero-dots" role="tablist" aria-label="Slide banner">
+              {heroBanners.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeSlide}
+                  aria-label={`Slide ${idx + 1}: ${slide.title}`}
+                  className={`hero-dot${idx === activeSlide ? ' is-active' : ''}`}
+                  onClick={() => setActiveSlide(idx)}
+                />
+              ))}
+            </div>
+          </div>
+
+          <aside className="hero-events-box" aria-label="Agenda dan Event Mendatang">
+            <div className="hero-events-scroll">
+              {heroEvents.map((ev) => (
+                <div key={ev.id} className="hero-event-row">
+                  <div className="hero-event-cal" aria-hidden="true">
+                    <span className="hero-event-month">{ev.month}</span>
+                    <span className="hero-event-day">{ev.day}</span>
+                  </div>
+                  <div className="hero-event-body">
+                    <h2 className="hero-event-title">{ev.title}</h2>
+                    <p className="hero-event-desc">{ev.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </aside>
+        </section>
+
+        {/* QUICK LINKS / LAYANAN UTAMA */}
+        <section id="layanan" className="landing-section">
+          <h2 className="section-heading">QUICK LINKS / LAYANAN UTAMA</h2>
+          <div className="quick-links-grid">
+            {quickLinks.map((item) => {
+              const cardContent = (
+                <>
+                  <div className="quick-link-head">
+                    <span className="quick-link-icon">
+                      <QuickLinkIcon kind={item.icon} />
+                    </span>
+                    <h3 className="quick-link-title">{item.title}</h3>
+                  </div>
+                  <p className="quick-link-desc">{item.description}</p>
+                </>
+              );
+
+              if (item.external) {
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="quick-link-card"
+                  >
+                    {cardContent}
+                  </a>
+                );
+              }
+
+              return (
+                <Link key={item.id} to={item.href} className="quick-link-card">
+                  {cardContent}
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* MAIN SPLIT: BERITA TERKINI BKPSDM + SIDEBAR */}
+        <section className="landing-section news-sidebar-split">
+          <div className="news-column">
+            <h2 className="section-heading">BERITA TERKINI BKPSDM</h2>
+
+            {loading && (
+              <div className="news-state-card">Memuat berita terbaru dari Ghost...</div>
+            )}
+            {error && (
+              <div className="news-state-card news-state-card--error">
+                Gagal memuat berita: {error.message}
+              </div>
+            )}
+
+            {!loading && !error && latestNews.length === 0 && (
+              <div className="news-state-card">Belum ada berita yang dipublikasikan.</div>
+            )}
+
+            {!loading && !error && latestNews.length > 0 && (
+              <div className="news-cards-grid">
+                {latestNews.map((item) => {
+                  const excerpt = stripHtml(item.description || item.content);
+                  return (
+                    <Link
+                      key={item.id}
+                      to={`/articles/${item.slug}`}
+                      className="news-card"
+                    >
+                      <div className="news-card-media">
+                        <img
+                          src={item.image || fallbackThumb(item.slug || item.id)}
+                          alt={item.title}
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="news-card-body">
+                        <time className="news-card-date">
+                          {formatDate(item.pubDate)}
+                        </time>
+                        <h3 className="news-card-title">{item.title}</h3>
+                        <p className="news-card-excerpt">{excerpt}</p>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="news-footer-action">
+              <Link to="/articles" className="btn-navy">
+                Semua Berita →
+              </Link>
+            </div>
+          </div>
+
+          <aside className="landing-sidebar">
+            {/* SAMBUTAN KEPALA BKPSDM */}
+            <div className="sidebar-card">
+              <h2 className="sidebar-card-heading">SAMBUTAN KEPALA BKPSDM</h2>
+              <div className="welcome-profile">
+                <div className="welcome-avatar" aria-hidden="true">
+                  TH
+                </div>
+                <div className="welcome-meta">
+                  <strong className="welcome-name">{headOfAgency.name}</strong>
+                  <span className="welcome-role">{headOfAgency.role}</span>
+                </div>
+              </div>
+              <p className="welcome-text">
+                Selamat datang di portal resmi Badan Kepegawaian dan Pengembangan
+                Sumber Daya Manusia Kota Sukabumi. Kami berkomitmen menghadirkan
+                layanan kepegawaian yang profesional, transparan, dan berorientasi
+                BerAKHLAK.
+              </p>
+              <div className="welcome-signature" aria-hidden="true">
+                Taufik Hidayah
+              </div>
+            </div>
+
+            {/* AGENDA KEGIATAN */}
+            <div className="sidebar-card">
+              <h2 className="sidebar-card-heading">AGENDA KEGIATAN</h2>
+              <ul className="agenda-list">
+                {agendaItems.map((ag) => (
+                  <li key={ag.id} className="agenda-item">
+                    <span className="agenda-icon" aria-hidden="true">
+                      <CalendarSvg />
+                    </span>
+                    <div>
+                      <div className="agenda-title">{ag.title}</div>
+                      <div className="agenda-date">{ag.date}</div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </section>
+
+        {/* STATISTIK ASN */}
+        <section id="statistik" className="landing-section">
+          <h2 className="section-heading">STATISTIK ASN</h2>
+          <div className="stats-grid">
+            {asnStats.map((stat) => (
+              <div key={stat.id} className="stat-card">
+                <div className="stat-label">
+                  <span className="stat-icon" aria-hidden="true">
+                    <StatIcon kind={stat.icon} />
+                  </span>
+                  <span>{stat.label}</span>
+                </div>
+                <div className="stat-value">{stat.value}</div>
+              </div>
             ))}
           </div>
-        )}
-      </section>
+        </section>
 
-      {/* IMPACT / ABOUT SECTION */}
-      <section className="home-impact">
-        <h2 className="impact-title">
-          VISI <span className="impact-accent">&</span> MISI
-        </h2>
-        <p className="impact-text">
-          Mewujudkan Aparatur Sipil Negara bernilai dasar BerAKHLAK untuk mendukung terwujudnya Kota Sukabumi yang maju dan sejahtera.
-        </p>
-      </section>
+        {/* TAUTAN TERKAIT */}
+        <section className="landing-section landing-section--last">
+          <h2 className="section-heading">TAUTAN TERKAIT</h2>
+          <div className="related-grid">
+            {relatedLinks.map((partner) => (
+              <a
+                key={partner.id}
+                href={partner.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="related-card"
+              >
+                <span className="related-card-label">{partner.label}</span>
+                <span className="related-card-sub">{partner.sublabel}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
