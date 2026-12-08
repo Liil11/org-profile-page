@@ -80,13 +80,13 @@ export function About() {
         <h2>Struktur Organisasi</h2>
         <div className="org-grid">
           {profile.structure.map((person) => (
-            <div key={person.name} className="org-card">
+            <a key={person.name} className="org-card" href={`articles?q=${person.nickname}`} >
               <span className="org-avatar">{initials(person.name)}</span>
               <div>
                 <p className="org-role">{person.role}</p>
                 <p className="org-name">{person.name}</p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>

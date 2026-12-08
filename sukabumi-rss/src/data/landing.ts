@@ -7,7 +7,7 @@ export interface HeroBanner {
   ctaTo: string;
 }
 
-export interface HeroEvent {
+export interface HeroEvents {
   id: string;
   day: string;
   month: string;
@@ -70,7 +70,7 @@ export const heroBanners: HeroBanner[] = [
     subtitle:
       'Jadwal dan panduan pendaftaran bimbingan teknis bagi seluruh perangkat daerah Kota Sukabumi.',
     ctaLabel: 'Baca Pengumuman',
-    ctaTo: '/articles',
+    ctaTo: '/articles/pengumuman-cpns-2027',
   },
   {
     id: 'event-4',
@@ -92,7 +92,7 @@ export const heroBanners: HeroBanner[] = [
   },
 ];
 
-export const heroEvents: HeroEvent[] = [
+export const heroEvents: HeroEvents[] = [
   {
     id: 'ev-1',
     day: '14',
