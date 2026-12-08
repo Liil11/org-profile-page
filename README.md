@@ -17,7 +17,7 @@ A modern, responsive organization profile and news portal for **BKPSDM Kota Suka
 
 - **Ghost Content API with RSS Fallback:** `/api/feed` fetches all published Ghost posts via `/ghost/api/content/posts/?limit=all` when `GHOST_CONTENT_API_KEY` is configured (bypassing Ghost's 15-post `/rss/` limit), and automatically falls back to `/rss/` if the key is unset or the API fails.
 - **Dynamic Portal Landing Page:**
-  - Hero banner carousel powered exclusively by `BERITA`-category posts from the feed (latest 5 slides with feature-image backdrop).
+  - Hero banner carousel powered exclusively by `BERITA`-category posts from the feed (latest 6 slides with feature-image backdrop).
   - Scrollable **Linimasa** (upcoming events), **Quick Links / Layanan Utama**, **Berita Terkini BKPSDM**, ASN statistics, and related agency links.
 - **Articles Directory with Search & Pagination:**
   - Global header search (`?q=...`) filtering by title, excerpt, and category.
