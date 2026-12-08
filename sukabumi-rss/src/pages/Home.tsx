@@ -6,7 +6,6 @@ import { profile } from '../data/profile';
 import {
   agendaItems,
   asnStats,
-  heroBanners,
   heroEvents,
   quickLinks,
   relatedLinks,
@@ -96,6 +95,8 @@ function CalendarSvg() {
   );
 }
 
+const HERO_SLIDE_LIMIT = 5;
+
 const fallbackThumb = (seed: string) =>
   `https://picsum.photos/seed/${encodeURIComponent(seed)}/600/380`;
 
@@ -103,14 +104,31 @@ export function Home() {
   const { items, loading, error } = useFeed();
   const [activeSlide, setActiveSlide] = useState(0);
 
+  const heroSlides = items
+    .filter(
+      (item) => (item.categories[0] || 'BERITA').trim().toUpperCase() === 'BERITA'
+    )
+    .slice(0, HERO_SLIDE_LIMIT);
+
   useEffect(() => {
+    if (heroSlides.length <= 1) return;
     const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % heroBanners.length);
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
     }, 6000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [heroSlides.length]);
 
-  const currentBanner = heroBanners[activeSlide];
+  const safeSlideIndex = heroSlides.length > 0 ? activeSlide % heroSlides.length : 0;
+  const currentSlide = heroSlides[safeSlideIndex];
+  const currentExcerpt = currentSlide
+    ? stripHtml(currentSlide.description || currentSlide.content)
+    : '';
+  const bannerStyle = currentSlide?.image
+    ? {
+        backgroundImage: `linear-gradient(120deg, rgba(22, 46, 110, 0.9), rgba(29, 60, 140, 0.76)), url("${currentSlide.image}")`,
+      }
+    : undefined;
+
   const latestNews = items.slice(0, 3);
   const headOfAgency = profile.structure[0];
 
@@ -119,33 +137,77 @@ export function Home() {
       <div className="container">
         {/* HERO SPLIT: Banner Carousel + Scrollable Calendar Highlights */}
         <section className="hero-split" aria-label="Sorotan Utama">
-          <div className="hero-banner">
+          <div className="hero-banner" style={bannerStyle}>
             <div className="hero-banner-content">
-              <span className="hero-banner-badge">{currentBanner.badge}</span>
-              <h1 className="hero-banner-title">{currentBanner.title}</h1>
-              <p className="hero-banner-subtitle">{currentBanner.subtitle}</p>
-              <Link to={currentBanner.ctaTo} className="hero-banner-cta">
-                {currentBanner.ctaLabel} →
-              </Link>
+              <span className="hero-banner-badge">BERITA</span>
+
+              {loading && (
+                <>
+                  <h1 className="hero-banner-title">Memuat berita utama...</h1>
+                  <p className="hero-banner-subtitle">
+                    Mengambil berita terbaru dari portal BKPSDM Kota Sukabumi.
+                  </p>
+                </>
+              )}
+
+              {!loading && error && (
+                <>
+                  <h1 className="hero-banner-title">Gagal memuat berita utama</h1>
+                  <p className="hero-banner-subtitle">{error.message}</p>
+                  <Link to="/articles" className="hero-banner-cta">
+                    Lihat Semua Berita →
+                  </Link>
+                </>
+              )}
+
+              {!loading && !error && !currentSlide && (
+                <>
+                  <h1 className="hero-banner-title">Belum ada berita utama</h1>
+                  <p className="hero-banner-subtitle">
+                    Belum ada artikel dengan kategori BERITA yang dipublikasikan.
+                  </p>
+                  <Link to="/articles" className="hero-banner-cta">
+                    Lihat Semua Artikel →
+                  </Link>
+                </>
+              )}
+
+              {!loading && !error && currentSlide && (
+                <>
+                  <h1 className="hero-banner-title">{currentSlide.title}</h1>
+                  {currentExcerpt && (
+                    <p className="hero-banner-subtitle">{currentExcerpt}</p>
+                  )}
+                  <Link
+                    to={`/articles/${currentSlide.slug}`}
+                    className="hero-banner-cta"
+                  >
+                    Baca Selengkapnya →
+                  </Link>
+                </>
+              )}
             </div>
 
-            <div className="hero-dots" role="tablist" aria-label="Slide banner">
-              {heroBanners.map((slide, idx) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeSlide}
-                  aria-label={`Slide ${idx + 1}: ${slide.title}`}
-                  className={`hero-dot${idx === activeSlide ? ' is-active' : ''}`}
-                  onClick={() => setActiveSlide(idx)}
-                />
-              ))}
-            </div>
+            {heroSlides.length > 1 && (
+              <div className="hero-dots" role="tablist" aria-label="Slide berita">
+                {heroSlides.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === safeSlideIndex}
+                    aria-label={`Slide ${idx + 1}: ${slide.title}`}
+                    className={`hero-dot${idx === safeSlideIndex ? ' is-active' : ''}`}
+                    onClick={() => setActiveSlide(idx)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
 
           <aside className="hero-events-box" aria-label="Agenda dan Event Mendatang">
             <div className="hero-events-scroll">
+              <h2>LINIMASA</h2 >
               {heroEvents.map((ev) => (
                 <div key={ev.id} className="hero-event-row">
                   <div className="hero-event-cal" aria-hidden="true">

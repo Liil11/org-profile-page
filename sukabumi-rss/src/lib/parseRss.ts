@@ -17,6 +17,11 @@ function textOf(
   return el?.textContent ?? '';
 }
 
+export function firstImageFromHtml(html: string): string | undefined {
+  const imgMatch = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  return imgMatch?.[1];
+}
+
 function imageOf(item: Element, htmlFallback: string): string | undefined {
   const mediaEl =
     item.getElementsByTagNameNS(NS_MEDIA, 'content')[0] ??
@@ -28,11 +33,10 @@ function imageOf(item: Element, htmlFallback: string): string | undefined {
   const enclosureUrl = enclosure?.getAttribute('url');
   if (enclosureUrl) return enclosureUrl;
 
-  const imgMatch = htmlFallback.match(/<img[^>]+src=["']([^"']+)["']/i);
-  return imgMatch?.[1];
+  return firstImageFromHtml(htmlFallback);
 }
 
-function slugFromLink(link: string): string {
+export function slugFromLink(link: string): string {
   try {
     const { pathname } = new URL(link);
     const trimmed = pathname.replace(/\/+$/, '');
@@ -42,7 +46,7 @@ function slugFromLink(link: string): string {
   }
 }
 
-function hostnameOf(url: string): string | undefined {
+export function hostnameOf(url: string): string | undefined {
   try {
     return new URL(url).hostname.replace(/^www\./i, '');
   } catch {
@@ -63,7 +67,7 @@ function isLocalHostUrl(url: string): boolean {
  * Extracts an embedded external source URL (e.g. from content-updater's
  * "Sumber asli: <a href='...'>") and strips that trailing paragraph from body.
  */
-function extractExternalSource(
+export function extractExternalSource(
   html: string,
   itemLink: string,
   channelHost?: string

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { FeedItem, UseFeedResult } from '../types/feed';
 import { parseRss } from '../lib/parseRss';
+import { parseGhostPosts } from '../lib/parseGhost';
 
 export function useFeed(url = '/api/feed'): UseFeedResult {
   const [items, setItems] = useState<FeedItem[]>([]);
@@ -14,12 +15,17 @@ export function useFeed(url = '/api/feed'): UseFeedResult {
     setError(null);
 
     fetch(url)
-      .then((res) => {
+      .then(async (res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.text();
+        const contentType = res.headers.get('content-type') ?? '';
+        const text = await res.text();
+        if (contentType.includes('application/json') || text.trimStart().startsWith('{')) {
+          return parseGhostPosts(JSON.parse(text));
+        }
+        return parseRss(text);
       })
-      .then((xml) => {
-        if (!cancelled) setItems(parseRss(xml));
+      .then((parsed) => {
+        if (!cancelled) setItems(parsed);
       })
       .catch((err: unknown) => {
         if (!cancelled) setError(err instanceof Error ? err : new Error('Unknown error'));

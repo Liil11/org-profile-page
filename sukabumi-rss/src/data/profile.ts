@@ -21,8 +21,8 @@ export const profile = {
     'Meningkatkan pelayanan publik yang prima kepada seluruh ASN dan masyarakat.',
   ],
   structure: [
-    { role: 'Kepala Badan', name: 'Taufik Hidayah, S.T., M.Tr.A.P.' },
-    { role: 'Sekretaris', name: 'Anton Lugiawan, S.STP.' },
+    { role: 'Kepala Badan', name: 'Taufik Hidayah, S.T., M.Tr.A.P.', nickname:"Taufik" },
+    { role: 'Sekretaris', name: 'Anton Lugiawan, S.STP.', nickname:"Anton" },
   ],
 } as const;
 
