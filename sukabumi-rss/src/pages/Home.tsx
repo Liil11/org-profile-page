@@ -95,10 +95,15 @@ function CalendarSvg() {
   );
 }
 
-const HERO_SLIDE_LIMIT = 5;
+const HERO_SLIDE_LIMIT = 6;
 
 const fallbackThumb = (seed: string) =>
   `https://picsum.photos/seed/${encodeURIComponent(seed)}/600/380`;
+
+function pubTime(pubDate: string): number {
+  const ts = Date.parse(pubDate);
+  return Number.isNaN(ts) ? 0 : ts;
+}
 
 export function Home() {
   const { items, loading, error } = useFeed();
@@ -108,6 +113,7 @@ export function Home() {
     .filter(
       (item) => (item.categories[0] || 'BERITA').trim().toUpperCase() === 'BERITA'
     )
+    .sort((a, b) => pubTime(b.pubDate) - pubTime(a.pubDate))
     .slice(0, HERO_SLIDE_LIMIT);
 
   useEffect(() => {

@@ -1,12 +1,3 @@
-# opensource (well ai-gen something is definitely opensource)
-change folder identity when you want to clone or prompt your ai agent to do so
-
-definitely opensource but i'm careless in somepart so mostly you have to edit the feeds address and website identity that most definitely is hardcoded, maybe someday i'll release the most unopionated template, just bear with me for now
-
-heh.. not like anyone will use it anyway
-
-This project is created for the internal/public use of BKPSDM Kota Sukabumi.
-=======
 # BKPSDM Kota Sukabumi — Organization Profile Portal
 
 A modern, responsive organization profile and news portal for **BKPSDM Kota Sukabumi** (Badan Kepegawaian dan Pengembangan Sumber Daya Manusia). The repository contains two main components:
@@ -26,7 +17,7 @@ A modern, responsive organization profile and news portal for **BKPSDM Kota Suka
 
 - **Ghost Content API with RSS Fallback:** `/api/feed` fetches all published Ghost posts via `/ghost/api/content/posts/?limit=all` when `GHOST_CONTENT_API_KEY` is configured (bypassing Ghost's 15-post `/rss/` limit), and automatically falls back to `/rss/` if the key is unset or the API fails.
 - **Dynamic Portal Landing Page:**
-  - Hero banner carousel powered exclusively by `BERITA`-category posts from the feed (latest 5 slides with feature-image backdrop).
+  - Hero banner carousel powered exclusively by `BERITA`-category posts from the feed (latest 6 slides with feature-image backdrop).
   - Scrollable **Linimasa** (upcoming events), **Quick Links / Layanan Utama**, **Berita Terkini BKPSDM**, ASN statistics, and related agency links.
 - **Articles Directory with Search & Pagination:**
   - Global header search (`?q=...`) filtering by title, excerpt, and category.
@@ -190,4 +181,3 @@ Vercel detects the Vite frontend and deploys `api/feed.ts` as a Serverless Funct
 ## License
 
 Created for the internal and public portal of **BKPSDM Kota Sukabumi**.
->>>>>>> 846dd3d (update readme)
