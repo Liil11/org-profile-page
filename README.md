@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # opensource (well ai-gen something is definitely opensource)
 change folder identity when you want to clone or prompt your ai agent to do so
 
