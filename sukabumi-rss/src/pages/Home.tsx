@@ -1,12 +1,13 @@
+'use client'
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useFeed } from '../hooks/useFeed';
 import { formatDate, stripHtml } from '../lib/format';
 import { profile } from '../data/profile';
 import {
-  agendaItems,
   asnStats,
-  heroEvents,
+  Months,
+  FullMonths,
   quickLinks,
   relatedLinks,
   type AsnStat,
@@ -96,6 +97,7 @@ function CalendarSvg() {
 }
 
 const HERO_SLIDE_LIMIT = 6;
+const HERO_EVENT_LIMIT = 12;
 
 const fallbackThumb = (seed: string) =>
   `https://picsum.photos/seed/${encodeURIComponent(seed)}/600/380`;
@@ -108,13 +110,23 @@ function pubTime(pubDate: string): number {
 export function Home() {
   const { items, loading, error } = useFeed();
   const [activeSlide, setActiveSlide] = useState(0);
-
+  //BANNER
   const heroSlides = items
     .filter(
-      (item) => (item.categories[0] || 'PENGUMUMAN-OFFICIAL').trim().toUpperCase() === 'PENGUMUMAN-OFFICIAL'
+      (item) => (item.categories[0] || '').trim().toUpperCase() === 'PENGUMUMAN-OFFICIAL'
     )
     .sort((a, b) => pubTime(b.pubDate) - pubTime(a.pubDate))
     .slice(0, HERO_SLIDE_LIMIT);
+  
+  //EVENT
+  const heroEvents = items
+  .filter(
+    (item) => (item.categories[0] || '').trim().toUpperCase() === 'EVENT-OFFICIAL-BKPSDM'
+  )
+  .sort((a,b) => pubTime(b.pubDate) - pubTime(a.pubDate))
+  .slice(0,HERO_EVENT_LIMIT);
+
+  const heroAgendas = heroEvents.slice(0,5);
 
   useEffect(() => {
     if (heroSlides.length <= 1) return;
@@ -135,7 +147,7 @@ export function Home() {
       }
     : undefined;
 
-  const latestNews = items.slice(0, 3);
+  const latestNews = items.slice(0, 6);
   const headOfAgency = profile.structure[0];
 
   return (
@@ -215,16 +227,16 @@ export function Home() {
             <div className="hero-events-scroll">
               <h2>LINIMASA</h2 >
               {heroEvents.map((ev) => (
-                <div key={ev.id} className="hero-event-row">
+                <a href={`articles/${ev.slug}`} key={ev.id} className="hero-event-row">
                   <div className="hero-event-cal" aria-hidden="true">
-                    <span className="hero-event-month">{ev.month}</span>
-                    <span className="hero-event-day">{ev.day}</span>
+                    <span className="hero-event-month">{Months[Number(stripHtml(ev.content).slice(3,5))-1]}</span>
+                    <span className="hero-event-day">{stripHtml(ev.content).slice(0,2)}</span>
                   </div>
                   <div className="hero-event-body">
                     <h2 className="hero-event-title">{ev.title}</h2>
-                    <p className="hero-event-desc">{ev.description}</p>
+                    <p className="hero-event-desc">{ev.description.slice(10)}</p>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </aside>
@@ -353,17 +365,57 @@ export function Home() {
             <div className="sidebar-card">
               <h2 className="sidebar-card-heading">AGENDA KEGIATAN</h2>
               <ul className="agenda-list">
-                {agendaItems.map((ag) => (
+                {loading && (
+                  <li  className="agenda-item">
+                    <span className="agenda-icon" aria-hidden="true">
+                      <CalendarSvg />
+                    </span>
+                    <div>
+                      <div className="agenda-title">Memuat Agenda</div>
+                    </div>
+                  </li>
+                )}
+                {!loading && error &&(
+                  <li  className="agenda-item">
+                    <span className="agenda-icon" aria-hidden="true">
+                      <CalendarSvg />
+                    </span>
+                    <div>
+                      <div className="agenda-title">Tidak Dapat Memuat Agenda</div>
+                      <div className="agenda-date">Coba Refresh Halaman</div>
+                    </div>
+                  </li>
+                )}
+                {!loading && !error && heroAgendas.length === 0 &&(
+                  <li  className="agenda-item">
+                    <span className="agenda-icon" aria-hidden="true">
+                      <CalendarSvg />
+                    </span>
+                    <div>
+                      <div className="agenda-title">Belum Ada Agenda untuk Saat Ini</div>
+                      <div className="agenda-date">Nantikan Pemberitahuan Kami</div>
+                    </div>
+                  </li>
+                )}
+                {!loading && !error && heroAgendas.length > 0 &&(
+                  <>
+                  {heroAgendas.map((ag) => (
                   <li key={ag.id} className="agenda-item">
                     <span className="agenda-icon" aria-hidden="true">
                       <CalendarSvg />
                     </span>
                     <div>
                       <div className="agenda-title">{ag.title}</div>
-                      <div className="agenda-date">{ag.date}</div>
+                      <div className="agenda-date">{`${ag.description.slice(0,2)}
+                      ${FullMonths[Number(ag.description.slice(3,5))-1]}
+                      ${ag.description.slice(6,10)}`}</div>
                     </div>
                   </li>
-                ))}
+                  ))}
+                  </>
+                )}
+
+                
               </ul>
             </div>
           </aside>

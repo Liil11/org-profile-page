@@ -1006,6 +1006,344 @@
   user-select: none;
 }
 
+/* Regulasi Page — Box & Attachment Cards */
+.regulasi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.regulasi-box {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.regulasi-box:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--card-shadow-hover);
+}
+
+.regulasi-box-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.regulasi-box-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.regulasi-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--navy-soft);
+  color: var(--navy);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.regulasi-date {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.regulasi-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.regulasi-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--text-color);
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+
+.regulasi-title a:hover {
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.regulasi-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.regulasi-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  min-width: 0;
+}
+
+.regulasi-file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: #f8fafc;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.regulasi-file-item:hover {
+  border-color: #93c5fd;
+  background: var(--navy-soft);
+}
+
+.regulasi-file-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+}
+
+.regulasi-file-ext {
+  flex-shrink: 0;
+  min-width: 48px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.regulasi-file-ext.is-pdf {
+  background: #dc2626;
+}
+
+.regulasi-file-ext.is-doc {
+  background: #2563eb;
+}
+
+.regulasi-file-ext.is-xls {
+  background: #15803d;
+}
+
+.regulasi-file-info {
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+}
+
+.regulasi-file-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-color);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.regulasi-file-caption {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.regulasi-file-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.regulasi-download-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.regulasi-download-btn:hover {
+  background: var(--navy-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(29, 60, 140, 0.22);
+}
+
+.regulasi-download-btn:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.regulasi-empty-files {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.regulasi-detail-link {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.regulasi-detail-link:hover {
+  text-decoration: underline;
+}
+
+/* Ghost File Card inside Article Detail */
+.article-body .kg-file-card {
+  margin: 1.5em 0;
+}
+
+.article-body .kg-file-card-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  color: var(--text-color);
+  text-decoration: none;
+  box-shadow: var(--card-shadow);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.article-body .kg-file-card-container:hover {
+  border-color: var(--navy);
+  background: var(--navy-soft);
+}
+
+.article-body .kg-file-card-contents {
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+}
+
+.article-body .kg-file-card-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.article-body .kg-file-card-caption {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.article-body .kg-file-card-metadata {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.article-body .kg-file-card-filename {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.article-body .kg-file-card-filesize {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.article-body .kg-file-card-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.article-body .kg-file-card-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .hero-split,
@@ -1097,5 +1435,27 @@
 
   .pagination-nav {
     padding: 0 12px;
+  }
+
+  .regulasi-box {
+    padding: 18px;
+  }
+
+  .regulasi-file-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .regulasi-file-left {
+    flex: none;
+    width: 100%;
+  }
+
+  .regulasi-download-btn {
+    width: 100%;
+  }
+
+  .regulasi-count {
+    margin-left: 0;
   }
 }

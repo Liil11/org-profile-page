@@ -102,16 +102,9 @@ export function Article() {
               className="article-thumb"
             />
 
-            <div>
+            <div className="article-card-body">
               <div className="feed-category">{item.categories[0] || 'BERITA'}</div>
-              <h2
-                style={{
-                  fontSize: '1.25rem',
-                  textTransform: 'none',
-                  letterSpacing: 'normal',
-                  marginTop: '8px',
-                }}
-              >
+              <h2 className="article-card-title" title={item.title}>
                 {item.title}
               </h2>
               <p
