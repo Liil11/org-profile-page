@@ -4,37 +4,126 @@ import type { FeedItem, UseFeedResult } from '../types/feed';
 import { parseRss } from '../lib/parseRss';
 import { parseGhostPosts } from '../lib/parseGhost';
 
+const CLIENT_FRESH_TTL_MS = 3 * 60 * 1000; // 3 minutes fresh
+const CLIENT_STALE_TTL_MS = 15 * 60 * 1000; // 15 minutes stale-while-revalidate
+const STORAGE_PREFIX = 'bkpsdm_feed_cache_v1:';
+
+interface ClientCacheEntry {
+  items: FeedItem[];
+  fetchedAt: number;
+}
+
+const memoryCache = new Map<string, ClientCacheEntry>();
+const inFlightRequests = new Map<string, Promise<FeedItem[]>>();
+
+function readCache(url: string): ClientCacheEntry | null {
+  const mem = memoryCache.get(url);
+  if (mem) return mem;
+
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(`${STORAGE_PREFIX}${url}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<ClientCacheEntry>;
+    if (!Array.isArray(parsed.items) || typeof parsed.fetchedAt !== 'number') {
+      return null;
+    }
+    const entry: ClientCacheEntry = {
+      items: parsed.items,
+      fetchedAt: parsed.fetchedAt,
+    };
+    memoryCache.set(url, entry);
+    return entry;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(url: string, items: FeedItem[]): void {
+  const entry: ClientCacheEntry = { items, fetchedAt: Date.now() };
+  memoryCache.set(url, entry);
+
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(`${STORAGE_PREFIX}${url}`, JSON.stringify(entry));
+  } catch {
+    // Ignore storage quota / private mode errors
+  }
+}
+
+function fetchFeedOnce(url: string): Promise<FeedItem[]> {
+  const existing = inFlightRequests.get(url);
+  if (existing) return existing;
+
+  const request = fetch(url)
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = res.headers.get('content-type') ?? '';
+      const text = await res.text();
+      if (contentType.includes('application/json') || text.trimStart().startsWith('{')) {
+        return parseGhostPosts(JSON.parse(text));
+      }
+      return parseRss(text);
+    })
+    .then((parsed) => {
+      writeCache(url, parsed);
+      return parsed;
+    })
+    .finally(() => {
+      if (inFlightRequests.get(url) === request) {
+        inFlightRequests.delete(url);
+      }
+    });
+
+  inFlightRequests.set(url, request);
+  return request;
+}
+
 export function useFeed(url = '/api/feed'): UseFeedResult {
-  const [items, setItems] = useState<FeedItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const initialEntry = readCache(url);
+  const initialAge = initialEntry ? Date.now() - initialEntry.fetchedAt : Infinity;
+  const hasUsableInitial =
+    initialEntry !== null && initialAge <= CLIENT_STALE_TTL_MS;
+
+  const [items, setItems] = useState<FeedItem[]>(() =>
+    hasUsableInitial ? initialEntry.items : []
+  );
+  const [loading, setLoading] = useState<boolean>(() => !hasUsableInitial);
   const [error, setError] = useState<Error | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setError(null);
+    const cached = readCache(url);
+    const age = cached ? Date.now() - cached.fetchedAt : Infinity;
 
-    fetch(url)
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const contentType = res.headers.get('content-type') ?? '';
-        const text = await res.text();
-        if (contentType.includes('application/json') || text.trimStart().startsWith('{')) {
-          return parseGhostPosts(JSON.parse(text));
-        }
-        return parseRss(text);
-      })
+    // Fresh cache hit -> zero network request
+    if (cached && age <= CLIENT_FRESH_TTL_MS) {
+      return;
+    }
+
+    const hasStale = cached !== null && age <= CLIENT_STALE_TTL_MS;
+
+    fetchFeedOnce(url)
       .then((parsed) => {
-        if (!cancelled) setItems(parsed);
+        if (!cancelled) {
+          setItems(parsed);
+          setError(null);
+          setLoading(false);
+        }
       })
       .catch((err: unknown) => {
-        if (!cancelled) setError(err instanceof Error ? err : new Error('Unknown error'));
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          // Keep stale data visible if background revalidation fails
+          if (!hasStale) {
+            setError(err instanceof Error ? err : new Error('Unknown error'));
+          }
+          setLoading(false);
+        }
       });
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [url]);
 
   return { items, loading, error };

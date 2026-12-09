@@ -14,7 +14,7 @@ import {
   type QuickLinkItem,
 } from '../data/landing';
 
-function QuickLinkIcon({ kind }: { kind: QuickLinkItem['icon'] }) {
+export function QuickLinkIcon({ kind }: { kind: QuickLinkItem['icon'] }) {
   switch (kind) {
     case 'promotion':
       return (

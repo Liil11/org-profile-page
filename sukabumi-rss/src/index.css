@@ -101,7 +101,7 @@ h1, h2, h3 {
   margin: 3rem 0 2rem;
   
   /* The image clip effect */
-  background-image: url('./assets/kotasukabumi.png');
+  background-image: url('./assets/kotasukabumi.jpg');
   background-size: cover;
   background-position: center 30%;
   -webkit-background-clip: text;
@@ -686,13 +686,27 @@ h1, h2, h3 {
 .article-detail {
   max-width: 800px;
   padding-top: 60px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.article-detail-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.35rem);
+  line-height: 1.25;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .article-body {
   font-size: 1.1rem;
   line-height: 1.8;
   color: #333;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .article-body p {
