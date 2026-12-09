@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useFeed } from '../hooks/useFeed';
 import { formatDate } from '../lib/format';
 
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 9;
 
 // Deterministic random image per article when RSS item has no feature image
 const imageFor = (seed: string) =>

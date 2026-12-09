@@ -111,7 +111,7 @@ export function Home() {
 
   const heroSlides = items
     .filter(
-      (item) => (item.categories[0] || 'BERITA').trim().toUpperCase() === 'BERITA'
+      (item) => (item.categories[0] || 'PENGUMUMAN-OFFICIAL').trim().toUpperCase() === 'PENGUMUMAN-OFFICIAL'
     )
     .sort((a, b) => pubTime(b.pubDate) - pubTime(a.pubDate))
     .slice(0, HERO_SLIDE_LIMIT);
