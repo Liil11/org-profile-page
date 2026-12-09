@@ -93,9 +93,9 @@ export function Layout() {
             <NavLink to="/articles" className="nav-link">
               Pengumuman
             </NavLink>
-            <a href="/#layanan" className="nav-link">
+            <NavLink to="/regulasi" className="nav-link">
               Regulasi
-            </a>
+            </NavLink>
             <Link to="/about" className="nav-link">
               PPID
             </Link>

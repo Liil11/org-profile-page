@@ -37,6 +37,36 @@ export interface AsnStat {
   value: string;
 }
 
+export const Months = [
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MEI",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC"
+]
+
+export const FullMonths = [
+  "Januari",
+  "Februari",
+  "Maret",
+  "April",
+  "Mei",
+  "Juni",
+  "Juli",
+  "Agustus",
+  "September",
+  "Oktober",
+  "November",
+  "Desember"
+];
+
 export interface RelatedLink {
   id: string;
   label: string;
@@ -61,7 +91,7 @@ export const heroBanners: HeroBanner[] = [
     subtitle:
       'Kemudahan akses kenaikan pangkat, mutasi, cuti, dan layanan pensiun ASN secara transparan dan akuntabel.',
     ctaLabel: 'Akses Layanan',
-    ctaTo: '/#layanan',
+    ctaTo: '/articles/https-genius-com-z-san-z-and-hoyo-mix-prophecy-lyrics',
   },
   {
     id: 'event-3',
@@ -133,7 +163,7 @@ export const quickLinks: QuickLinkItem[] = [
     icon: 'promotion',
     title: 'Kenaikan Pangkat & Mutasi',
     description: 'Layanan kenaikan pangkat otomatis, berkala, dan mutasi ASN.',
-    href: '/articles',
+    href: '/articles/https-genius-com-z-san-z-and-hoyo-mix-prophecy-lyrics',
   },
   {
     id: 'pengembangan-kompetensi',
@@ -177,20 +207,10 @@ export const quickLinks: QuickLinkItem[] = [
 
 export const agendaItems: AgendaItem[] = [
   {
-    id: 'ag-1',
-    title: 'Sistem Informasi Kepegawaian',
-    date: '14 Desember 2026',
-  },
-  {
-    id: 'ag-2',
-    title: 'Dokumen & Regulasi PDF',
-    date: '18 Desember 2026',
-  },
-  {
-    id: 'ag-3',
-    title: 'Pengaduan & Konsultasi',
-    date: '24 Desember 2026',
-  },
+    id:'ag-01',
+    title:'CASN',
+    date:'14 Desember 2026'
+  }
 ];
 
 export const asnStats: AsnStat[] = [

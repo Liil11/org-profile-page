@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useFeed } from '../hooks/useFeed';
 import { formatDate } from '../lib/format';
 
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 9;
 
 // Deterministic random image per article when RSS item has no feature image
 const imageFor = (seed: string) =>
@@ -102,16 +102,9 @@ export function Article() {
               className="article-thumb"
             />
 
-            <div>
+            <div className="article-card-body">
               <div className="feed-category">{item.categories[0] || 'BERITA'}</div>
-              <h2
-                style={{
-                  fontSize: '1.25rem',
-                  textTransform: 'none',
-                  letterSpacing: 'normal',
-                  marginTop: '8px',
-                }}
-              >
+              <h2 className="article-card-title" title={item.title}>
                 {item.title}
               </h2>
               <p
