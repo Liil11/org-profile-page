@@ -1,14 +1,54 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { profile } from '../data/profile';
+
+const NAV_LINKS = [
+  { to: '/', label: 'Beranda', end: true, isNavLink: true },
+  { to: '/about', label: 'Profil', end: false, isNavLink: true },
+  { to: '/layanan', label: 'Layanan Kepegawaian', end: false, isNavLink: true },
+  { to: '/articles', label: 'Pengumuman', end: false, isNavLink: true },
+  { to: '/regulasi', label: 'Regulasi', end: false, isNavLink: true },
+  { to: '/about', label: 'PPID', end: false, isNavLink: false },
+] as const;
 
 export function Layout() {
   const [query, setQuery] = useState('');
   const [lang, setLang] = useState<'ID' | 'EN'>('ID');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setSidebarOpen(false);
+      }
+    }
+
+    const mq = window.matchMedia('(min-width: 769px)');
+    function handleResize(e: MediaQueryListEvent) {
+      if (e.matches) {
+        setSidebarOpen(false);
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    mq.addEventListener('change', handleResize);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      mq.removeEventListener('change', handleResize);
+    };
+  }, [sidebarOpen]);
 
   function handleSearch(e: FormEvent) {
     e.preventDefault();
+    setSidebarOpen(false);
     const trimmed = query.trim();
     if (trimmed) {
       navigate(`/articles?q=${encodeURIComponent(trimmed)}`);
@@ -71,7 +111,7 @@ export function Layout() {
       {/* Main Header */}
       <header className="site-header">
         <div className="container header-inner">
-          <Link to="/" className="site-brand">
+          <Link to="/" className="site-brand" onClick={() => setSidebarOpen(false)}>
             <div className="brand-text">
               <span className="brand-name">BKPSDM</span>
               <span className="brand-subtitle">
@@ -81,27 +121,125 @@ export function Layout() {
           </Link>
 
           <nav className="site-nav" aria-label="Navigasi utama">
-            <NavLink to="/" className="nav-link" end>
-              Beranda
-            </NavLink>
-            <NavLink to="/about" className="nav-link">
-              Profil
-            </NavLink>
-            <a href="/#layanan" className="nav-link">
-              Layanan Kepegawaian
-            </a>
-            <NavLink to="/articles" className="nav-link">
-              Pengumuman
-            </NavLink>
-            <NavLink to="/regulasi" className="nav-link">
-              Regulasi
-            </NavLink>
-            <Link to="/about" className="nav-link">
-              PPID
-            </Link>
+            {NAV_LINKS.map((item) =>
+              item.isNavLink ? (
+                <NavLink
+                  key={item.label}
+                  to={item.to}
+                  className="nav-link"
+                  end={item.end}
+                >
+                  {item.label}
+                </NavLink>
+              ) : (
+                <Link key={item.label} to={item.to} className="nav-link">
+                  {item.label}
+                </Link>
+              )
+            )}
           </nav>
+
+          <button
+            type="button"
+            className="nav-toggle"
+            onClick={() => setSidebarOpen((open) => !open)}
+            aria-expanded={sidebarOpen}
+            aria-controls="mobile-sidebar"
+            aria-label={sidebarOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {sidebarOpen ? (
+                <>
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </>
+              ) : (
+                <>
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                  <line x1="3" y1="18" x2="21" y2="18" />
+                </>
+              )}
+            </svg>
+          </button>
         </div>
       </header>
+
+      {/* Mobile Sidebar Overlay & Drawer */}
+      <div
+        className={`mobile-sidebar-backdrop${sidebarOpen ? ' is-open' : ''}`}
+        onClick={() => setSidebarOpen(false)}
+        aria-hidden="true"
+      />
+      <aside
+        id="mobile-sidebar"
+        className={`mobile-sidebar${sidebarOpen ? ' is-open' : ''}`}
+        aria-label="Menu navigasi mobile"
+        aria-hidden={!sidebarOpen}
+      >
+        <div className="mobile-sidebar-header">
+          <span className="mobile-sidebar-title">Menu Navigasi</span>
+          <button
+            type="button"
+            className="mobile-sidebar-close"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Tutup menu navigasi"
+            tabIndex={sidebarOpen ? 0 : -1}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav className="mobile-sidebar-nav" aria-label="Navigasi utama mobile">
+          {NAV_LINKS.map((item) =>
+            item.isNavLink ? (
+              <NavLink
+                key={item.label}
+                to={item.to}
+                className="mobile-nav-link"
+                end={item.end}
+                onClick={() => setSidebarOpen(false)}
+                tabIndex={sidebarOpen ? 0 : -1}
+              >
+                {item.label}
+              </NavLink>
+            ) : (
+              <Link
+                key={item.label}
+                to={item.to}
+                className="mobile-nav-link"
+                onClick={() => setSidebarOpen(false)}
+                tabIndex={sidebarOpen ? 0 : -1}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+        </nav>
+      </aside>
 
       <main className="site-main">
         <Outlet />

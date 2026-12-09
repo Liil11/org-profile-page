@@ -50,9 +50,7 @@ export function ArticleDetail() {
         {article.categories[0] || 'ARTIKEL'}
       </div>
 
-      <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', marginTop: '8px', marginBottom: '16px' }}>
-        {article.title}
-      </h1>
+      <h1 className="article-detail-title">{article.title}</h1>
 
       <p
         style={{
