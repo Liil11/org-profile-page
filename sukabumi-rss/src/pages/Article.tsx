@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { useFeed } from '../hooks/useFeed';
 import { formatDate } from '../lib/format';
+import { sanitizeSlug, sanitizeUrl } from '../lib/sanitize';
 
 const ITEMS_PER_PAGE = 9;
 
@@ -94,9 +95,13 @@ export function Article() {
 
       <div className="article-grid">
         {paginatedItems.map((item) => (
-          <Link to={`/articles/${item.slug}`} key={item.id} className="article-card">
+          <Link
+            to={`/articles/${sanitizeSlug(item.slug)}`}
+            key={item.id}
+            className="article-card"
+          >
             <img
-              src={item.image || imageFor(`90${item.slug || item.id}`)}
+              src={sanitizeUrl(item.image) || imageFor(`90${item.slug || item.id}`)}
               alt={item.title}
               loading="lazy"
               className="article-thumb"

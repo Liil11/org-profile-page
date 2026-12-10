@@ -1,3 +1,5 @@
+import { sanitizeUrl } from './sanitize';
+
 export interface AttachmentFile {
   url: string;
   title: string;
@@ -25,18 +27,6 @@ const FILE_EXTENSIONS = new Set([
   'rar',
   '7z',
 ]);
-
-function isSafeUrl(raw: string): boolean {
-  const trimmed = raw.trim();
-  if (!trimmed) return false;
-  if (trimmed.startsWith('/')) return true;
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
 
 function filenameFromUrl(rawUrl: string): string {
   try {
@@ -91,13 +81,13 @@ export function extractAttachments(html: string): AttachmentFile[] {
   const fileCards = doc.querySelectorAll('.kg-file-card');
   for (const card of fileCards) {
     const anchor = card.querySelector<HTMLAnchorElement>('a[href]');
-    const href = anchor?.getAttribute('href')?.trim() ?? '';
-    if (!href || !isSafeUrl(href) || seen.has(href)) continue;
+    const safeHref = sanitizeUrl(anchor?.getAttribute('href'));
+    if (!safeHref || seen.has(safeHref)) continue;
 
-    seen.add(href);
+    seen.add(safeHref);
     const filename =
       card.querySelector('.kg-file-card-filename')?.textContent?.trim() ||
-      filenameFromUrl(href);
+      filenameFromUrl(safeHref);
     const title =
       card.querySelector('.kg-file-card-title')?.textContent?.trim() || filename;
     const caption =
@@ -106,12 +96,12 @@ export function extractAttachments(html: string): AttachmentFile[] {
       card.querySelector('.kg-file-card-filesize')?.textContent?.trim() || undefined;
 
     files.push({
-      url: href,
+      url: safeHref,
       title,
       filename,
       caption,
       size,
-      extension: extensionOf(filename, href),
+      extension: extensionOf(filename, safeHref),
     });
   }
 
@@ -119,20 +109,20 @@ export function extractAttachments(html: string): AttachmentFile[] {
   const anchors = doc.querySelectorAll<HTMLAnchorElement>('a[href]');
   for (const anchor of anchors) {
     if (anchor.closest('.kg-file-card')) continue;
-    const href = anchor.getAttribute('href')?.trim() ?? '';
-    if (!href || !isSafeUrl(href) || seen.has(href)) continue;
-    if (!isDownloadableLink(anchor, href)) continue;
+    const safeHref = sanitizeUrl(anchor.getAttribute('href'));
+    if (!safeHref || seen.has(safeHref)) continue;
+    if (!isDownloadableLink(anchor, safeHref)) continue;
 
-    seen.add(href);
-    const filename = filenameFromUrl(href);
+    seen.add(safeHref);
+    const filename = filenameFromUrl(safeHref);
     const linkText = anchor.textContent?.replace(/\s+/g, ' ').trim();
     const title = linkText && !/^https?:\/\//i.test(linkText) ? linkText : filename;
 
     files.push({
-      url: href,
+      url: safeHref,
       title,
       filename,
-      extension: extensionOf(filename, href),
+      extension: extensionOf(filename, safeHref),
     });
   }
 

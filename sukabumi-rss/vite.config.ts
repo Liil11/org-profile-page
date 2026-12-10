@@ -24,6 +24,11 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       //allowedHosts: ['your-app-name.fly.dev', 'localhost', '127.0.0.1'],
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
     },
   };
 });

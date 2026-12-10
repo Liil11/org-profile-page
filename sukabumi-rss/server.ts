@@ -11,6 +11,50 @@ app.disable('x-powered-by');
 const port = Number(process.env.PORT) || 3000;
 const distPath = path.join(process.cwd(), 'dist');
 
+function resolveMediaOrigin(): string {
+  const candidate = process.env.GHOST_URL || process.env.FEED_URL || 'http://localhost:2368';
+  try {
+    return new URL(candidate).origin;
+  } catch {
+    return '';
+  }
+}
+
+const mediaOrigin = resolveMediaOrigin();
+const APP_CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  `img-src 'self' data: https:${mediaOrigin ? ` ${mediaOrigin}` : ''}`,
+  `media-src 'self' https:${mediaOrigin ? ` ${mediaOrigin}` : ''}`,
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-src 'none'",
+  "frame-ancestors 'none'",
+].join('; ');
+
+// Global security headers to deny script/code injection, MIME sniffing, and clickjacking
+app.use((req, res, next) => {
+  res.setHeader('Content-Security-Policy', APP_CSP);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader(
+    'Permissions-Policy',
+    'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
+  );
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+
+  if (req.secure || req.headers['x-forwarded-proto'] === 'https') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+
+  next();
+});
+
 interface PrecompressedAsset {
   raw: Buffer;
   gzip: Buffer;
