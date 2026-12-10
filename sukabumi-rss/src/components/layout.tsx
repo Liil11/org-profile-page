@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { to: '/layanan', label: 'Layanan Kepegawaian', end: false, isNavLink: true },
   { to: '/articles', label: 'Pengumuman', end: false, isNavLink: true },
   { to: '/regulasi', label: 'Regulasi', end: false, isNavLink: true },
-  { to: '/about', label: 'PPID', end: false, isNavLink: false },
+  { to: 'https://ppid.sukabumikota.go.id/', label: 'PPID', end: false, isNavLink: false },
 ] as const;
 
 export function Layout() {

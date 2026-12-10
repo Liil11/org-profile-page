@@ -113,7 +113,7 @@ export function Home() {
   //BANNER
   const heroSlides = items
     .filter(
-      (item) => (item.categories[0] || '').trim().toUpperCase() === 'PENGUMUMAN-OFFICIAL'
+      (item) => (item.categories[0] || '').trim().toUpperCase() === 'PENGUMUMAN-OFFICIAL-BKPSDM'
     )
     .sort((a, b) => pubTime(b.pubDate) - pubTime(a.pubDate))
     .slice(0, HERO_SLIDE_LIMIT);
