@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import type { FeedItem, UseFeedResult } from '../types/feed';
 import { parseRss } from '../lib/parseRss';
 import { parseGhostPosts } from '../lib/parseGhost';
+import { sanitizeUrl } from '../lib/sanitize';
 
 const CLIENT_FRESH_TTL_MS = 3 * 60 * 1000; // 3 minutes fresh
 const CLIENT_STALE_TTL_MS = 15 * 60 * 1000; // 15 minutes stale-while-revalidate
@@ -16,6 +17,23 @@ interface ClientCacheEntry {
 const memoryCache = new Map<string, ClientCacheEntry>();
 const inFlightRequests = new Map<string, Promise<FeedItem[]>>();
 
+function isValidCachedItem(value: unknown): value is FeedItem {
+  if (!value || typeof value !== 'object') return false;
+  const item = value as Partial<FeedItem>;
+  return (
+    typeof item.id === 'string' &&
+    typeof item.slug === 'string' &&
+    typeof item.title === 'string' &&
+    typeof item.link === 'string' &&
+    typeof item.pubDate === 'string' &&
+    typeof item.description === 'string' &&
+    typeof item.content === 'string' &&
+    typeof item.author === 'string' &&
+    Array.isArray(item.categories) &&
+    item.categories.every((c) => typeof c === 'string')
+  );
+}
+
 function readCache(url: string): ClientCacheEntry | null {
   const mem = memoryCache.get(url);
   if (mem) return mem;
@@ -25,11 +43,21 @@ function readCache(url: string): ClientCacheEntry | null {
     const raw = window.sessionStorage.getItem(`${STORAGE_PREFIX}${url}`);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<ClientCacheEntry>;
-    if (!Array.isArray(parsed.items) || typeof parsed.fetchedAt !== 'number') {
+    if (
+      !Array.isArray(parsed.items) ||
+      typeof parsed.fetchedAt !== 'number' ||
+      !parsed.items.every(isValidCachedItem)
+    ) {
       return null;
     }
+    const sanitizedItems: FeedItem[] = parsed.items.map((item) => ({
+      ...item,
+      link: sanitizeUrl(item.link, { allowRelative: false }) ?? '',
+      sourceUrl: sanitizeUrl(item.sourceUrl, { allowRelative: false }),
+      image: sanitizeUrl(item.image),
+    }));
     const entry: ClientCacheEntry = {
-      items: parsed.items,
+      items: sanitizedItems,
       fetchedAt: parsed.fetchedAt,
     };
     memoryCache.set(url, entry);

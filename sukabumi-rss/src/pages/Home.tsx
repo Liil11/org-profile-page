@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useFeed } from '../hooks/useFeed';
 import { formatDate, stripHtml } from '../lib/format';
+import { sanitizeCssUrl, sanitizeSlug, sanitizeUrl } from '../lib/sanitize';
 import { profile } from '../data/profile';
 import {
   asnStats,
@@ -141,9 +142,10 @@ export function Home() {
   const currentExcerpt = currentSlide
     ? stripHtml(currentSlide.description || currentSlide.content)
     : '';
-  const bannerStyle = currentSlide?.image
+  const safeBannerImage = sanitizeCssUrl(currentSlide?.image);
+  const bannerStyle = safeBannerImage
     ? {
-        backgroundImage: `linear-gradient(120deg, rgba(22, 46, 110, 0.9), rgba(29, 60, 140, 0.76)), url("${currentSlide.image}")`,
+        backgroundImage: `linear-gradient(120deg, rgba(22, 46, 110, 0.9), rgba(29, 60, 140, 0.76)), url("${safeBannerImage}")`,
       }
     : undefined;
 
@@ -197,7 +199,7 @@ export function Home() {
                     <p className="hero-banner-subtitle">{currentExcerpt}</p>
                   )}
                   <Link
-                    to={`/articles/${currentSlide.slug}`}
+                    to={`/articles/${sanitizeSlug(currentSlide.slug)}`}
                     className="hero-banner-cta"
                   >
                     Baca Selengkapnya →
@@ -227,7 +229,11 @@ export function Home() {
             <div className="hero-events-scroll">
               <h2>LINIMASA</h2 >
               {heroEvents.map((ev) => (
-                <a href={`articles/${ev.slug}`} key={ev.id} className="hero-event-row">
+                <Link
+                  to={`/articles/${sanitizeSlug(ev.slug)}`}
+                  key={ev.id}
+                  className="hero-event-row"
+                >
                   <div className="hero-event-cal" aria-hidden="true">
                     <span className="hero-event-month">{Months[Number(stripHtml(ev.content).slice(3,5))-1]}</span>
                     <span className="hero-event-day">{stripHtml(ev.content).slice(0,2)}</span>
@@ -236,7 +242,7 @@ export function Home() {
                     <h2 className="hero-event-title">{ev.title}</h2>
                     <p className="hero-event-desc">{ev.description.slice(10)}</p>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           </aside>
@@ -304,15 +310,16 @@ export function Home() {
               <div className="news-cards-grid">
                 {latestNews.map((item) => {
                   const excerpt = stripHtml(item.description || item.content);
+                  const safeImage = sanitizeUrl(item.image);
                   return (
                     <Link
                       key={item.id}
-                      to={`/articles/${item.slug}`}
+                      to={`/articles/${sanitizeSlug(item.slug)}`}
                       className="news-card"
                     >
                       <div className="news-card-media">
                         <img
-                          src={item.image || fallbackThumb(item.slug || item.id)}
+                          src={safeImage || fallbackThumb(item.slug || item.id)}
                           alt={item.title}
                           loading="lazy"
                         />

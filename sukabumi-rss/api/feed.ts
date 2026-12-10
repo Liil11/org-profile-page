@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
@@ -275,22 +275,11 @@ export default async function handler(
   const freshSeconds = Math.max(1, Math.floor(cacheTtlMs / 1000));
   const staleSeconds = Math.max(freshSeconds, Math.floor(staleTtlMs / 1000));
 
-  // 1. Generate a random nonce for this specific request
-  const nonce = randomBytes(16).toString('base64');
-  const feedOrigin = new URL(rssUrl).origin;
-
-  // 2. Construct the CSP string
-  const csp = `
-    default-src 'self';
-    script-src 'self' 'nonce-${nonce}' 'strict-dynamic';
-    style-src 'self' 'unsafe-inline';
-    img-src 'self' data: https: ${feedOrigin};
-    connect-src 'self' ${feedOrigin};
-    object-src 'none';
-    base-uri 'self';
-  `.replace(/\s{2,}/g, ' ').trim();
-
-  res.setHeader('Content-Security-Policy', csp);
+  // 1. Lock down API response headers (JSON/XML only: deny script execution, sniffing, framing)
+  res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
 
   const cacheKey = `${ghostBaseUrl}|${rssUrl}|${contentApiKey ? 'api' : 'rss'}`;
   const now = Date.now();

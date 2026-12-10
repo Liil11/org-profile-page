@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
-import DOMPurify from 'dompurify';
 import { useArticle } from '../hooks/useArticle';
 import { formatDate } from '../lib/format';
+import { sanitizeUrl } from '../lib/sanitize';
+import { sanitizeHtml } from '../lib/sanitizeHtml';
 
 export function ArticleDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -33,8 +34,10 @@ export function ArticleDetail() {
     );
   }
 
-  const clean = DOMPurify.sanitize(article.content);
-  const targetUrl = article.sourceUrl || article.link;
+  const clean = sanitizeHtml(article.content);
+  const targetUrl = sanitizeUrl(article.sourceUrl || article.link, {
+    allowRelative: false,
+  });
   const targetLabel = article.sourceName || 'Ghost Blog';
 
   return (
@@ -66,19 +69,21 @@ export function ArticleDetail() {
 
       <div className="article-body" dangerouslySetInnerHTML={{ __html: clean }} />
 
-      <div className="article-source">
-        <p style={{ marginBottom: '16px', fontWeight: 600 }}>
-          Baca artikel asli di {targetLabel}?
-        </p>
-        <a
-          href={targetUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary"
-        >
-          Kunjungi Sumber
-        </a>
-      </div>
+      {targetUrl && (
+        <div className="article-source">
+          <p style={{ marginBottom: '16px', fontWeight: 600 }}>
+            Baca artikel asli di {targetLabel}?
+          </p>
+          <a
+            href={targetUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+          >
+            Kunjungi Sumber
+          </a>
+        </div>
+      )}
     </div>
   );
 }

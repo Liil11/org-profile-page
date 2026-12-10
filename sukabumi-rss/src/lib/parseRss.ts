@@ -1,4 +1,5 @@
 import type { FeedItem } from '../types/feed';
+import { sanitizeUrl } from './sanitize';
 
 const NS_CONTENT = 'http://purl.org/rss/1.0/modules/content/';
 const NS_DC = 'http://purl.org/dc/elements/1.1/';
@@ -131,8 +132,8 @@ export function parseRss(xmlString: string): FeedItem[] {
       id: textOf(item, 'guid') || link,
       slug: slugFromLink(link),
       title: textOf(item, 'title'),
-      link,
-      sourceUrl,
+      link: sanitizeUrl(link, { allowRelative: false }) ?? '',
+      sourceUrl: sanitizeUrl(sourceUrl, { allowRelative: false }),
       sourceName,
       pubDate: textOf(item, 'pubDate'),
       description,
@@ -141,7 +142,7 @@ export function parseRss(xmlString: string): FeedItem[] {
       categories: Array.from(item.querySelectorAll('category')).map(
         (c) => c.textContent ?? ''
       ),
-      image: imageOf(item, rawBody),
+      image: sanitizeUrl(imageOf(item, rawBody)),
     };
   });
 }

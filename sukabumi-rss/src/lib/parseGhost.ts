@@ -5,6 +5,7 @@ import {
   hostnameOf,
   slugFromLink,
 } from './parseRss';
+import { sanitizeUrl } from './sanitize';
 
 interface GhostTag {
   name?: string;
@@ -71,15 +72,15 @@ export function parseGhostPosts(payload: unknown): FeedItem[] {
       id: post.id || post.uuid || link || post.slug || '',
       slug: post.slug || slugFromLink(link),
       title: post.title ?? '',
-      link,
-      sourceUrl,
+      link: sanitizeUrl(link, { allowRelative: false }) ?? '',
+      sourceUrl: sanitizeUrl(sourceUrl, { allowRelative: false }),
       sourceName,
       pubDate: post.published_at || post.created_at || '',
       description,
       content: cleanedHtml,
       author,
       categories,
-      image: post.feature_image || firstImageFromHtml(rawBody),
+      image: sanitizeUrl(post.feature_image || firstImageFromHtml(rawBody)),
     };
   });
 }

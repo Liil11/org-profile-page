@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useFeed } from '../hooks/useFeed';
 import { formatDate, stripHtml } from '../lib/format';
 import { extractAttachments, type AttachmentFile } from '../lib/attachments';
+import { sanitizeSlug } from '../lib/sanitize';
 
 
 const ITEMS_PER_PAGE = 9;
@@ -218,7 +219,7 @@ export function Regulasi() {
               </div>
 
               <h2 className="regulasi-title">
-                <Link to={`/articles/${item.slug}`} title={item.title}>
+                <Link to={`/articles/${sanitizeSlug(item.slug)}`} title={item.title}>
                   {item.title}
                 </Link>
               </h2>
@@ -235,7 +236,10 @@ export function Regulasi() {
             ) : (
               <div className="regulasi-empty-files">
                 <span>Tidak ada file lampiran.</span>
-                <Link to={`/articles/${item.slug}`} className="regulasi-detail-link">
+                <Link
+                  to={`/articles/${sanitizeSlug(item.slug)}`}
+                  className="regulasi-detail-link"
+                >
                   Baca Detail →
                 </Link>
               </div>
