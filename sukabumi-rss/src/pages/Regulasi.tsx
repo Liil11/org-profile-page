@@ -127,11 +127,11 @@ export function Regulasi() {
   const { items, loading, error } = useFeed();
   const [searchParams, setSearchParams] = useSearchParams();
   const rawQ = searchParams.get('q') ?? '';
-  const q = rawQ.trim().toLowerCase();
+  const q = rawQ.trim().toUpperCase();
 
   const regulasiEntries = items
     .filter((item) =>
-      item.categories.some((c) => c.trim().toLowerCase() === 'regulasi' )
+      item.categories.some((c) => c.trim().toUpperCase() === 'REGULASI-BKPSDM' )
     )
     .map((item) => ({
       item,

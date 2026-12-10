@@ -123,14 +123,6 @@ export const quickLinks: QuickLinkItem[] = [
   },
 ];
 
-export const agendaItems: AgendaItem[] = [
-  {
-    id:'ag-01',
-    title:'CASN',
-    date:'14 Desember 2026'
-  }
-];
-
 export const asnStats: AsnStat[] = [
   { id: 'total-asn', icon: 'total', label: 'TOTAL ASN', value: '8.420' },
   { id: 'pns', icon: 'pns', label: 'PNS', value: '5.112' },
