@@ -3,6 +3,7 @@ import { useFeed } from '../hooks/useFeed';
 import { formatDate, stripHtml } from '../lib/format';
 import { extractAttachments, type AttachmentFile } from '../lib/attachments';
 
+
 const ITEMS_PER_PAGE = 9;
 
 function getPageNumbers(current: number, total: number): (number | 'ellipsis')[] {
@@ -130,7 +131,7 @@ export function Regulasi() {
 
   const regulasiEntries = items
     .filter((item) =>
-      item.categories.some((c) => c.trim().toLowerCase() === 'regulasi')
+      item.categories.some((c) => c.trim().toLowerCase() === 'regulasi' )
     )
     .map((item) => ({
       item,
