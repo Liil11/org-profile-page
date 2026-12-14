@@ -230,13 +230,21 @@ export function Home() {
             <div className="hero-events-scroll">
               <h2>LINIMASA</h2 >
                {loading && (
-                  <></>
+                  <div className="hero-event-row">
+                    <div className="hero-event-body">
+                      <h2 className="hero-event-title" >Loading Events</h2>
+                    </div>
+                  </div>
                 )}
                 {!loading && error &&(
-                  <></>
+                  <div className="hero-event-row">
+                    <div className="hero-event-body">
+                      <h2 className="hero-event-title">Events Error!</h2>
+                      <Link to="/articles" className="hero-event-cta">Lihat Pengumuman Terbaru?</Link>
+                    </div>
+                  </div>
                 )}
                 {!loading && !error && heroEvents.length === 0 &&(
-                  <>
                   <div className="hero-event-row">
                     <div className="hero-event-cal">
                       <span className="hero-event-month">{Months[Number(nowMonth)]}</span>
@@ -247,7 +255,6 @@ export function Home() {
                       <Link to="/articles" className="hero-event-cta">Lihat Pengumuman Terbaru?</Link>
                     </div>
                   </div>
-                  </>
                 )}
                 {!loading && !error && heroEvents.length > 0 &&(
                   <>
