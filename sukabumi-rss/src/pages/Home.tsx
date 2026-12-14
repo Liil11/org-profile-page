@@ -99,7 +99,8 @@ function CalendarSvg() {
 
 const HERO_SLIDE_LIMIT = 6;
 const HERO_EVENT_LIMIT = 12;
-
+const nowMonth = new Date().getMonth();
+const nowDate = new Date().getDate();
 const fallbackThumb = (seed: string) =>
   `https://picsum.photos/seed/${encodeURIComponent(seed)}/600/380`;
 
@@ -228,22 +229,53 @@ export function Home() {
           <aside className="hero-events-box" aria-label="Agenda dan Event Mendatang">
             <div className="hero-events-scroll">
               <h2>LINIMASA</h2 >
-              {heroEvents.map((ev) => (
-                <Link
-                  to={`/articles/${sanitizeSlug(ev.slug)}`}
-                  key={ev.id}
-                  className="hero-event-row"
-                >
-                  <div className="hero-event-cal" aria-hidden="true">
-                    <span className="hero-event-month">{Months[Number(stripHtml(ev.content).slice(3,5))-1]}</span>
-                    <span className="hero-event-day">{stripHtml(ev.content).slice(0,2)}</span>
+               {loading && (
+                  <div className="hero-event-row">
+                    <div className="hero-event-body">
+                      <h2 className="hero-event-title" >Loading Events</h2>
+                    </div>
                   </div>
-                  <div className="hero-event-body">
-                    <h2 className="hero-event-title">{ev.title}</h2>
-                    <p className="hero-event-desc">{ev.description.slice(10)}</p>
+                )}
+                {!loading && error &&(
+                  <div className="hero-event-row">
+                    <div className="hero-event-body">
+                      <h2 className="hero-event-title">Events Error!</h2>
+                      <Link to="/articles" className="hero-event-cta">Lihat Pengumuman Terbaru?</Link>
+                    </div>
                   </div>
-                </Link>
-              ))}
+                )}
+                {!loading && !error && heroEvents.length === 0 &&(
+                  <div className="hero-event-row">
+                    <div className="hero-event-cal">
+                      <span className="hero-event-month">{Months[Number(nowMonth)]}</span>
+                      <span className="hero-event-day">{nowDate}</span>
+                    </div>
+                    <div className="hero-event-body">
+                      <h2 className="hero-event-title">Tidak Terdapat Event Untuk Saat Ini</h2>
+                      <Link to="/articles" className="hero-event-cta">Lihat Pengumuman Terbaru?</Link>
+                    </div>
+                  </div>
+                )}
+                {!loading && !error && heroEvents.length > 0 &&(
+                  <>
+                  {heroEvents.map((ev) => (
+                    <Link
+                      to={`/articles/${sanitizeSlug(ev.slug)}`}
+                      key={ev.id}
+                      className="hero-event-row"
+                    >
+                      <div className="hero-event-cal" aria-hidden="true">
+                        <span className="hero-event-month">{Months[Number(stripHtml(ev.content).slice(3,5))-1]}</span>
+                        <span className="hero-event-day">{stripHtml(ev.content).slice(0,2)}</span>
+                      </div>
+                      <div className="hero-event-body">
+                        <h2 className="hero-event-title">{ev.title}</h2>
+                        <p className="hero-event-desc">{ev.description.slice(10)}</p>
+                      </div>
+                    </Link>
+                  ))}  
+                  </>
+                )}
             </div>
           </aside>
         </section>

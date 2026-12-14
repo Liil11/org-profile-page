@@ -417,7 +417,23 @@
   border: 1px solid var(--border-color);
   background: #fcfdff;
 }
-
+.hero-event-cta{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background:#2563eb;
+  color: #fafafa;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 8px;
+  transition: transform 0.2s, background 0.2s;
+}
+.hero-event-cta:hover{
+  background: #f1f5f9;
+  color:var(--navy);
+  transform: translateY(-1px);
+}
 .hero-event-cal {
   width: 58px;
   min-width: 58px;
